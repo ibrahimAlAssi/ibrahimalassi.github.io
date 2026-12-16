@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="A request passing layers: rate limit, authentication, scoped binding and policy, validated input, resource output, with a blocked path at each layer">
+  <defs>
+    <linearGradient id="owd-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b2150"/>
+      <stop offset="1" stop-color="#020611"/>
+    </linearGradient>
+    <radialGradient id="owd-glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#3b82f6" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#3b82f6" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="owd-accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#5cc8ff"/>
+      <stop offset="1" stop-color="#3b82f6"/>
+    </linearGradient>
+    <pattern id="owd-dots" width="32" height="32" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.4" fill="#ffffff" fill-opacity="0.07"/>
+    </pattern>
+    <marker id="owd-arr" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#818cf8"/>
+    </marker>
+    <marker id="owd-arrb" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#5cc8ff"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="600" fill="url(#owd-bg)"/>
+  <rect width="1200" height="600" fill="url(#owd-dots)"/>
+  <circle cx="600" cy="300" r="330" fill="url(#owd-glow)"/>
+  <rect x="40" y="250" width="130" height="100" rx="16" fill="#0d2a63" stroke="#5cc8ff" stroke-opacity="0.7" stroke-width="3"/>
+  <text x="105" y="308" fill="#e8f4ff" font-family="ui-monospace, Menlo, monospace" font-size="22" font-weight="600" text-anchor="middle">Client</text>
+  <path d="M170 300 H 1050" stroke="#5cc8ff" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 12" fill="none" marker-end="url(#owd-arrb)"/>
+  <rect x="240" y="170" width="120" height="260" rx="16" fill="#0d2a63" stroke="#4aa8ff" stroke-opacity="0.75" stroke-width="3"/>
+  <text x="300" y="215" fill="#e8f4ff" font-family="ui-monospace, Menlo, monospace" font-size="20" font-weight="600" text-anchor="middle">Limit</text>
+  <text x="300" y="410" fill="#818cf8" font-family="ui-monospace, Menlo, monospace" font-size="18" font-weight="600" text-anchor="middle">API4</text>
+  <path d="M300 430 V 505" stroke="#fbbf24" stroke-opacity="0.7" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round" fill="none"/>
+  <g transform="translate(300 530)">
+    <circle r="18" fill="#2a1d06" stroke="#fbbf24" stroke-width="4"/>
+    <path d="M-8 -8 L8 8 M8 -8 L-8 8" stroke="#fbbf24" stroke-width="5" stroke-linecap="round"/>
+  </g>
+  <circle cx="300" cy="300" r="9" fill="#5cc8ff"/>
+  <rect x="410" y="170" width="120" height="260" rx="16" fill="#0d2a63" stroke="#4aa8ff" stroke-opacity="0.75" stroke-width="3"/>
+  <text x="470" y="215" fill="#e8f4ff" font-family="ui-monospace, Menlo, monospace" font-size="20" font-weight="600" text-anchor="middle">Auth</text>
+  <text x="470" y="410" fill="#818cf8" font-family="ui-monospace, Menlo, monospace" font-size="18" font-weight="600" text-anchor="middle">API2</text>
+  <path d="M470 430 V 505" stroke="#fbbf24" stroke-opacity="0.7" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round" fill="none"/>
+  <g transform="translate(470 530)">
+    <circle r="18" fill="#2a1d06" stroke="#fbbf24" stroke-width="4"/>
+    <path d="M-8 -8 L8 8 M8 -8 L-8 8" stroke="#fbbf24" stroke-width="5" stroke-linecap="round"/>
+  </g>
+  <circle cx="470" cy="300" r="9" fill="#5cc8ff"/>
+  <rect x="580" y="170" width="120" height="260" rx="16" fill="#0d2a63" stroke="#4aa8ff" stroke-opacity="0.75" stroke-width="3"/>
+  <text x="640" y="215" fill="#e8f4ff" font-family="ui-monospace, Menlo, monospace" font-size="20" font-weight="600" text-anchor="middle">Policy</text>
+  <text x="640" y="410" fill="#818cf8" font-family="ui-monospace, Menlo, monospace" font-size="18" font-weight="600" text-anchor="middle">API1</text>
+  <path d="M640 430 V 505" stroke="#fbbf24" stroke-opacity="0.7" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round" fill="none"/>
+  <g transform="translate(640 530)">
+    <circle r="18" fill="#2a1d06" stroke="#fbbf24" stroke-width="4"/>
+    <path d="M-8 -8 L8 8 M8 -8 L-8 8" stroke="#fbbf24" stroke-width="5" stroke-linecap="round"/>
+  </g>
+  <circle cx="640" cy="300" r="9" fill="#5cc8ff"/>
+  <rect x="750" y="170" width="120" height="260" rx="16" fill="#0d2a63" stroke="#4aa8ff" stroke-opacity="0.75" stroke-width="3"/>
+  <text x="810" y="215" fill="#e8f4ff" font-family="ui-monospace, Menlo, monospace" font-size="20" font-weight="600" text-anchor="middle">Validate</text>
+  <text x="810" y="410" fill="#818cf8" font-family="ui-monospace, Menlo, monospace" font-size="18" font-weight="600" text-anchor="middle">API3</text>
+  <path d="M810 430 V 505" stroke="#fbbf24" stroke-opacity="0.7" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round" fill="none"/>
+  <g transform="translate(810 530)">
+    <circle r="18" fill="#2a1d06" stroke="#fbbf24" stroke-width="4"/>
+    <path d="M-8 -8 L8 8 M8 -8 L-8 8" stroke="#fbbf24" stroke-width="5" stroke-linecap="round"/>
+  </g>
+  <circle cx="810" cy="300" r="9" fill="#5cc8ff"/>
+  <rect x="920" y="170" width="120" height="260" rx="16" fill="#0d2a63" stroke="#4aa8ff" stroke-opacity="0.75" stroke-width="3"/>
+  <text x="980" y="215" fill="#e8f4ff" font-family="ui-monospace, Menlo, monospace" font-size="20" font-weight="600" text-anchor="middle">Resource</text>
+  <text x="980" y="410" fill="#818cf8" font-family="ui-monospace, Menlo, monospace" font-size="18" font-weight="600" text-anchor="middle">API3</text>
+  <path d="M980 430 V 505" stroke="#fbbf24" stroke-opacity="0.7" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round" fill="none"/>
+  <g transform="translate(980 530)">
+    <circle r="18" fill="#2a1d06" stroke="#fbbf24" stroke-width="4"/>
+    <path d="M-8 -8 L8 8 M8 -8 L-8 8" stroke="#fbbf24" stroke-width="5" stroke-linecap="round"/>
+  </g>
+  <circle cx="980" cy="300" r="9" fill="#5cc8ff"/>
+  <rect x="1080" y="240" width="100" height="120" rx="16" fill="#06281f" stroke="#34d399" stroke-opacity="0.7" stroke-width="3"/>
+  <text x="1130" y="308" fill="#34d399" font-family="ui-monospace, Menlo, monospace" font-size="24" font-weight="600" text-anchor="middle">DB</text>
+  <text x="600" y="110" fill="#9fd6ff" font-family="ui-monospace, Menlo, monospace" font-size="22" font-weight="600" text-anchor="middle">request</text>
+</svg>

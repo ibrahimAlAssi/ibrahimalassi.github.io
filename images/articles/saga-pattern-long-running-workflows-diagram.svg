@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="Saga steps T1 to T4 with compensations C1 to C3; T3 fails and C2 then C1 run in reverse">
+  <defs>
+    <linearGradient id="sgd-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b2150"/>
+      <stop offset="1" stop-color="#020611"/>
+    </linearGradient>
+    <pattern id="sgd-dots" width="32" height="32" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.4" fill="#ffffff" fill-opacity="0.06"/>
+    </pattern>
+    <marker id="sgd-a1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#5cc8ff"/>
+    </marker>
+    <marker id="sgd-a2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#818cf8"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="600" fill="url(#sgd-bg)"/>
+  <rect width="1200" height="600" fill="url(#sgd-dots)"/>
+
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="24" fill="#e8f4ff" text-anchor="middle">
+    <!-- forward steps -->
+    <rect x="80" y="150" width="190" height="100" rx="18" fill="#0d2a63" stroke="#34d399" stroke-width="3"/>
+    <text x="175" y="196">T1</text><text x="175" y="228" font-size="16" fill="#9fd6ff">reserve</text>
+    <rect x="360" y="150" width="190" height="100" rx="18" fill="#0d2a63" stroke="#34d399" stroke-width="3"/>
+    <text x="455" y="196">T2</text><text x="455" y="228" font-size="16" fill="#9fd6ff">capture</text>
+    <rect x="640" y="150" width="190" height="100" rx="18" fill="#2a1a06" stroke="#fbbf24" stroke-width="3"/>
+    <text x="735" y="196">T3</text><text x="735" y="228" font-size="16" fill="#fbbf24">ship</text>
+    <rect x="920" y="150" width="190" height="100" rx="18" fill="#0d2a63" stroke="#4aa8ff" stroke-opacity="0.4" stroke-width="3" stroke-dasharray="8 6"/>
+    <text x="1015" y="196" fill-opacity="0.5">T4</text><text x="1015" y="228" font-size="16" fill="#9fd6ff" fill-opacity="0.5">notify</text>
+
+    <!-- compensations -->
+    <rect x="80" y="390" width="190" height="100" rx="18" fill="#14205a" stroke="#818cf8" stroke-width="3"/>
+    <text x="175" y="436">C1</text><text x="175" y="468" font-size="16" fill="#c7d2fe">release</text>
+    <rect x="360" y="390" width="190" height="100" rx="18" fill="#14205a" stroke="#818cf8" stroke-width="3"/>
+    <text x="455" y="436">C2</text><text x="455" y="468" font-size="16" fill="#c7d2fe">refund</text>
+    <rect x="640" y="390" width="190" height="100" rx="18" fill="#14205a" stroke="#818cf8" stroke-opacity="0.35" stroke-width="3" stroke-dasharray="8 6"/>
+    <text x="735" y="436" fill-opacity="0.5">C3</text>
+  </g>
+
+  <g fill="none" stroke-width="4" stroke-linecap="round">
+    <path d="M270 200 H352" stroke="#5cc8ff" marker-end="url(#sgd-a1)"/>
+    <path d="M550 200 H632" stroke="#5cc8ff" marker-end="url(#sgd-a1)"/>
+    <path d="M830 200 H912" stroke="#5cc8ff" stroke-opacity="0.3" stroke-dasharray="6 8"/>
+    <!-- failure drop -->
+    <path d="M735 250 C 735 320, 600 330, 520 382" stroke="#fbbf24" stroke-dasharray="6 8" marker-end="url(#sgd-a2)"/>
+    <!-- reverse compensations -->
+    <path d="M360 440 H278" stroke="#818cf8" marker-end="url(#sgd-a2)"/>
+    <!-- vertical pairing -->
+    <path d="M175 250 V382" stroke="#818cf8" stroke-opacity="0.3" stroke-dasharray="3 9"/>
+    <path d="M455 250 V382" stroke="#818cf8" stroke-opacity="0.3" stroke-dasharray="3 9"/>
+  </g>
+
+  <!-- fail marker -->
+  <g transform="translate(830 150)">
+    <circle r="20" fill="#2a1a06" stroke="#fbbf24" stroke-width="4"/>
+    <path d="M-8 -8 L8 8 M8 -8 L-8 8" stroke="#fbbf24" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <!-- done markers -->
+  <g fill="none" stroke="#34d399" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M250 160 l6 6 l12 -12"/><path d="M530 160 l6 6 l12 -12"/>
+  </g>
+</svg>

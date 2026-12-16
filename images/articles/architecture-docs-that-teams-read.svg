@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="Nested architecture diagram zoom levels linked to a readable document page">
+  <defs>
+    <linearGradient id="ad-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b2150"/>
+      <stop offset="1" stop-color="#020611"/>
+    </linearGradient>
+    <radialGradient id="ad-glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#3b82f6" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#3b82f6" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ad-accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#5cc8ff"/>
+      <stop offset="1" stop-color="#3b82f6"/>
+    </linearGradient>
+    <linearGradient id="ad-cyl" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#1d3f86"/>
+      <stop offset="0.5" stop-color="#2c5cc5"/>
+      <stop offset="1" stop-color="#16316b"/>
+    </linearGradient>
+    <pattern id="ad-dots" width="32" height="32" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.4" fill="#ffffff" fill-opacity="0.07"/>
+    </pattern>
+    <marker id="ad-arr" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#5cc8ff"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="600" fill="url(#ad-bg)"/>
+  <rect width="1200" height="600" fill="url(#ad-dots)"/>
+  <circle cx="600" cy="300" r="330" fill="url(#ad-glow)"/>
+
+  <!-- zoom level 1: context -->
+  <rect x="170" y="120" width="420" height="360" rx="28" fill="#ffffff" fill-opacity="0.035" stroke="#ffffff" stroke-opacity="0.16" stroke-width="2"/>
+  <circle cx="548" cy="180" r="16" fill="#818cf8"/>
+  <circle cx="548" cy="420" r="16" fill="#4aa8ff"/>
+  <g fill="none" stroke="#5cc8ff" stroke-width="3" stroke-linecap="round" marker-end="url(#ad-arr)">
+    <path d="M534 190 L508 210"/>
+    <path d="M534 410 L508 390"/>
+  </g>
+
+  <!-- zoom level 2: containers -->
+  <rect x="210" y="165" width="290" height="270" rx="22" fill="#0d2a63" fill-opacity="0.7" stroke="#4aa8ff" stroke-opacity="0.55" stroke-width="2.5"/>
+
+  <!-- zoom level 3: components -->
+  <rect x="245" y="205" width="220" height="190" rx="18" fill="#16316b" stroke="url(#ad-accent)" stroke-width="3"/>
+  <g fill="none" stroke="#9fd6ff" stroke-opacity="0.7" stroke-width="3" stroke-linecap="round" marker-end="url(#ad-arr)">
+    <path d="M322 262 H382"/>
+    <path d="M310 280 L340 322"/>
+    <path d="M398 280 L370 322"/>
+  </g>
+  <circle cx="300" cy="262" r="18" fill="#5cc8ff"/>
+  <circle cx="410" cy="262" r="18" fill="#818cf8"/>
+  <circle cx="355" cy="345" r="18" fill="#e8f4ff"/>
+
+  <!-- arrow to doc -->
+  <path d="M610 300 C650 266 700 266 742 296" fill="none" stroke="#5cc8ff" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 11" marker-end="url(#ad-arr)"/>
+
+  <!-- document page -->
+  <g transform="translate(770 125)">
+    <path d="M18 0 H190 L240 50 V332 a18 18 0 0 1 -18 18 H18 a18 18 0 0 1 -18 -18 V18 a18 18 0 0 1 18 -18 Z" fill="#ffffff" fill-opacity="0.05" stroke="#9fd6ff" stroke-opacity="0.55" stroke-width="2.5"/>
+    <path d="M190 0 V38 a12 12 0 0 0 12 12 H240" fill="#9fd6ff" fill-opacity="0.2" stroke="#9fd6ff" stroke-opacity="0.55" stroke-width="2.5" stroke-linejoin="round"/>
+    <rect x="30" y="38" width="120" height="14" rx="7" fill="#5cc8ff"/>
+    <rect x="30" y="78" width="180" height="8" rx="4" fill="#9fd6ff" fill-opacity="0.3"/>
+    <rect x="30" y="100" width="150" height="8" rx="4" fill="#9fd6ff" fill-opacity="0.3"/>
+    <rect x="30" y="128" width="180" height="100" rx="12" fill="#0d2a63" stroke="#4aa8ff" stroke-opacity="0.6" stroke-width="2" stroke-dasharray="6 6"/>
+    <rect x="62" y="150" width="116" height="56" rx="10" fill="#16316b" stroke="#818cf8" stroke-width="2.5"/>
+    <circle cx="92" cy="178" r="9" fill="#5cc8ff"/>
+    <circle cx="148" cy="178" r="9" fill="#818cf8"/>
+    <path d="M102 178 H137" stroke="#9fd6ff" stroke-width="2.5"/>
+    <rect x="30" y="254" width="180" height="8" rx="4" fill="#9fd6ff" fill-opacity="0.3"/>
+    <rect x="30" y="276" width="160" height="8" rx="4" fill="#9fd6ff" fill-opacity="0.3"/>
+    <rect x="30" y="298" width="110" height="8" rx="4" fill="#9fd6ff" fill-opacity="0.3"/>
+  </g>
+  <g transform="translate(1010 455)">
+    <circle r="22" fill="#06261c" stroke="#34d399" stroke-width="3"/>
+    <path d="M-9 0 L-2 8 L10 -7" fill="none" stroke="#34d399" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="CQRS flow: command to aggregate to event store, projectors to read models, queries from read models">
+  <defs>
+    <linearGradient id="esd-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b2150"/>
+      <stop offset="1" stop-color="#020611"/>
+    </linearGradient>
+    <pattern id="esd-dots" width="32" height="32" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.4" fill="#ffffff" fill-opacity="0.06"/>
+    </pattern>
+    <marker id="esd-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#818cf8"/>
+    </marker>
+    <marker id="esd-arrg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#34d399"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="600" fill="url(#esd-bg)"/>
+  <rect width="1200" height="600" fill="url(#esd-dots)"/>
+
+  <!-- write side band -->
+  <rect x="40" y="60" width="1120" height="200" rx="24" fill="#3b82f6" fill-opacity="0.06" stroke="#3b82f6" stroke-opacity="0.25" stroke-width="2" stroke-dasharray="6 8"/>
+  <!-- read side band -->
+  <rect x="40" y="330" width="1120" height="220" rx="24" fill="#34d399" fill-opacity="0.04" stroke="#34d399" stroke-opacity="0.25" stroke-width="2" stroke-dasharray="6 8"/>
+
+  <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="22" font-weight="600" text-anchor="middle">
+    <!-- client -->
+    <rect x="80" y="110" width="170" height="100" rx="16" fill="#0d2a63" stroke="#5cc8ff" stroke-width="3"/>
+    <text x="165" y="168" fill="#e8f4ff">Command</text>
+
+    <!-- aggregate -->
+    <rect x="360" y="110" width="200" height="100" rx="16" fill="#0d2a63" stroke="#4aa8ff" stroke-width="3"/>
+    <text x="460" y="168" fill="#e8f4ff">Aggregate</text>
+
+    <!-- event store -->
+    <rect x="680" y="100" width="440" height="120" rx="18" fill="#13306f" stroke="#5cc8ff" stroke-width="3"/>
+    <text x="900" y="136" fill="#9fd6ff" font-size="18">Event store</text>
+    <g fill="#0b2150" stroke="#4aa8ff" stroke-width="2">
+      <rect x="705" y="152" width="58" height="48" rx="8"/>
+      <rect x="773" y="152" width="58" height="48" rx="8"/>
+      <rect x="841" y="152" width="58" height="48" rx="8"/>
+      <rect x="909" y="152" width="58" height="48" rx="8"/>
+      <rect x="977" y="152" width="58" height="48" rx="8"/>
+    </g>
+    <rect x="1045" y="152" width="58" height="48" rx="8" fill="#3b82f6" fill-opacity="0.35" stroke="#5cc8ff" stroke-width="3"/>
+    <g fill="#9fd6ff" font-size="16" font-weight="500">
+      <text x="734" y="182">v1</text><text x="802" y="182">v2</text><text x="870" y="182">v3</text><text x="938" y="182">v4</text><text x="1006" y="182">v5</text><text x="1074" y="182" fill="#e8f4ff">v6</text>
+    </g>
+
+    <!-- projectors -->
+    <rect x="760" y="370" width="200" height="70" rx="14" fill="#1e1b4b" stroke="#818cf8" stroke-width="3"/>
+    <text x="860" y="413" fill="#e0e7ff">Projector</text>
+
+    <!-- read models -->
+    <rect x="380" y="360" width="220" height="70" rx="14" fill="#06281f" stroke="#34d399" stroke-width="3"/>
+    <text x="490" y="403" fill="#d1fae5">Read model</text>
+    <rect x="380" y="455" width="220" height="70" rx="14" fill="#06281f" stroke="#34d399" stroke-width="3"/>
+    <text x="490" y="498" fill="#d1fae5">Read model</text>
+
+    <!-- query -->
+    <rect x="80" y="405" width="170" height="80" rx="16" fill="#0d2a63" stroke="#5cc8ff" stroke-width="3"/>
+    <text x="165" y="453" fill="#e8f4ff">Query</text>
+  </g>
+
+  <!-- arrows -->
+  <g fill="none" stroke="#818cf8" stroke-width="4" stroke-linecap="round">
+    <path d="M255 160 H350" marker-end="url(#esd-arr)"/>
+    <path d="M565 160 H670" marker-end="url(#esd-arr)"/>
+    <path d="M900 225 V360" marker-end="url(#esd-arr)"/>
+    <path d="M755 395 H610" marker-end="url(#esd-arr)"/>
+    <path d="M790 445 C 700 490, 680 490, 610 490" marker-end="url(#esd-arr)"/>
+  </g>
+  <g fill="none" stroke="#34d399" stroke-width="4" stroke-linecap="round">
+    <path d="M375 400 C 320 400, 300 430, 258 438" marker-end="url(#esd-arrg)"/>
+    <path d="M375 490 C 320 490, 300 465, 258 458" marker-end="url(#esd-arrg)"/>
+  </g>
+
+  <!-- replay loop -->
+  <path d="M1000 225 C 1080 300, 1060 420, 970 412" fill="none" stroke="#f59e0b" stroke-width="4" stroke-dasharray="8 8" stroke-linecap="round"/>
+  <g transform="translate(1068 318)">
+    <circle r="20" fill="#3a2a06" stroke="#f59e0b" stroke-width="3"/>
+    <path d="M-6 -9 L9 0 L-6 9 Z" fill="#f59e0b"/>
+  </g>
+</svg>

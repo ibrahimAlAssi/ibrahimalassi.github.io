@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="A thin controller passing a request to a service block of gears, then to a database">
+  <defs>
+    <linearGradient id="tc-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b2150"/>
+      <stop offset="1" stop-color="#020611"/>
+    </linearGradient>
+    <radialGradient id="tc-glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#3b82f6" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#3b82f6" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="tc-accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#5cc8ff"/>
+      <stop offset="1" stop-color="#3b82f6"/>
+    </linearGradient>
+    <linearGradient id="tc-cyl" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#1d3f86"/>
+      <stop offset="0.5" stop-color="#2c5cc5"/>
+      <stop offset="1" stop-color="#16316b"/>
+    </linearGradient>
+    <pattern id="tc-dots" width="32" height="32" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.4" fill="#ffffff" fill-opacity="0.07"/>
+    </pattern>
+    <g id="tc-db">
+      <path d="M-70 0 v110 a70 22 0 0 0 140 0 v-110" fill="url(#tc-cyl)" stroke="#7cc4ff" stroke-opacity="0.35" stroke-width="2"/>
+      <path d="M-70 37 a70 22 0 0 0 140 0 M-70 74 a70 22 0 0 0 140 0" fill="none" stroke="#7cc4ff" stroke-opacity="0.3" stroke-width="2"/>
+      <ellipse cx="0" cy="0" rx="70" ry="22" fill="#3a74e0" stroke="#9fd6ff" stroke-opacity="0.6" stroke-width="2"/>
+    </g>
+    <!-- gear teeth via dasharray (circumference of r64 = 402) -->
+    <g id="tc-gear">
+      <circle r="64" fill="none" stroke="#4aa8ff" stroke-width="18" stroke-dasharray="16.75 16.75"/>
+      <circle r="58" fill="#16316b" stroke="#5cc8ff" stroke-width="3"/>
+      <circle r="22" fill="#0d2a63" stroke="#9fd6ff" stroke-width="4"/>
+    </g>
+    <marker id="tc-arr" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#5cc8ff"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="600" fill="url(#tc-bg)"/>
+  <rect width="1200" height="600" fill="url(#tc-dots)"/>
+  <circle cx="600" cy="300" r="330" fill="url(#tc-glow)"/>
+
+  <!-- flow arrows -->
+  <g stroke="#5cc8ff" stroke-width="5" stroke-linecap="round" marker-end="url(#tc-arr)">
+    <path d="M120 300 H222"/>
+    <path d="M318 300 H384"/>
+    <path d="M792 300 H864"/>
+  </g>
+  <circle cx="120" cy="300" r="9" fill="#5cc8ff"/>
+
+  <!-- thin controller -->
+  <rect x="250" y="150" width="44" height="300" rx="18" fill="#0d2a63" stroke="url(#tc-accent)" stroke-width="5"/>
+  <g fill="#9fd6ff"><circle cx="272" cy="270" r="5"/><circle cx="272" cy="300" r="5"/><circle cx="272" cy="330" r="5"/></g>
+
+  <!-- thick service layer -->
+  <rect x="410" y="130" width="360" height="340" rx="30" fill="#ffffff" fill-opacity="0.035" stroke="#ffffff" stroke-opacity="0.12" stroke-width="2"/>
+  <rect x="430" y="150" width="320" height="300" rx="22" fill="url(#tc-accent)" fill-opacity="0.08" stroke="#4aa8ff" stroke-opacity="0.35" stroke-width="2"/>
+  <use href="#tc-gear" transform="translate(548 250)"/>
+  <use href="#tc-gear" transform="translate(643 325) scale(0.72) rotate(15)"/>
+  <use href="#tc-gear" transform="translate(698 388) scale(0.48) rotate(8)"/>
+
+  <!-- model / database -->
+  <use href="#tc-db" transform="translate(965 250) scale(1.15)"/>
+  <circle cx="965" cy="200" r="9" fill="#818cf8"/>
+</svg>

@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="A pipeline of passed stages from code to deploy ending in a launching rocket">
+  <defs>
+    <linearGradient id="ci-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b2150"/>
+      <stop offset="1" stop-color="#020611"/>
+    </linearGradient>
+    <radialGradient id="ci-glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#3b82f6" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#3b82f6" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ci-accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#5cc8ff"/>
+      <stop offset="1" stop-color="#3b82f6"/>
+    </linearGradient>
+    <linearGradient id="ci-flame" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#818cf8"/>
+      <stop offset="1" stop-color="#6366f1" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="ci-dots" width="32" height="32" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.4" fill="#ffffff" fill-opacity="0.07"/>
+    </pattern>
+    <rect id="ci-node" x="-56" y="-56" width="112" height="112" rx="26" fill="#0d2a63" stroke="#ffffff" stroke-opacity="0.18" stroke-width="2"/>
+    <g id="ci-ok">
+      <circle r="15" fill="#04231a" stroke="#34d399" stroke-width="3"/>
+      <path d="M-6 0 L-2 5 L7 -5" fill="none" stroke="#34d399" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </defs>
+
+  <rect width="1200" height="600" fill="url(#ci-bg)"/>
+  <rect width="1200" height="600" fill="url(#ci-dots)"/>
+  <circle cx="600" cy="300" r="340" fill="url(#ci-glow)"/>
+
+  <!-- connectors -->
+  <path d="M230 300 H895" stroke="#4aa8ff" stroke-opacity="0.8" stroke-width="4" stroke-linecap="round"/>
+  <path d="M895 300 H950" stroke="#5cc8ff" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 12"/>
+  <g fill="#5cc8ff"><circle cx="255" cy="300" r="6"/><circle cx="415" cy="300" r="6"/><circle cx="575" cy="300" r="6"/><circle cx="735" cy="300" r="6"/></g>
+
+  <!-- stages -->
+  <g fill="none" stroke="#9fd6ff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="translate(175 300)">
+      <use href="#ci-node"/>
+      <path d="M-12 -18 L-28 0 L-12 18 M12 -18 L28 0 L12 18 M5 -22 L-5 22"/>
+    </g>
+    <g transform="translate(335 300)">
+      <use href="#ci-node"/>
+      <circle cx="-6" cy="-6" r="17"/>
+      <path d="M7 7 L24 24"/>
+    </g>
+    <g transform="translate(495 300)">
+      <use href="#ci-node"/>
+      <path d="M-14 -26 H14 M-8 -26 V-6 L-24 20 Q-26 26 -20 26 H20 Q26 26 24 20 L8 -6 V-26"/>
+      <path d="M-17 10 H17 L22 22 H-22 Z" fill="#5cc8ff" fill-opacity="0.5" stroke="none"/>
+    </g>
+    <g transform="translate(655 300)">
+      <use href="#ci-node"/>
+      <path d="M0 -26 L24 -13 V13 L0 26 L-24 13 V-13 Z M-24 -13 L0 0 L24 -13 M0 0 V26"/>
+    </g>
+    <g transform="translate(815 300)">
+      <rect x="-64" y="-64" width="128" height="128" rx="30" fill="#3b82f6" fill-opacity="0.15" stroke="none"/>
+      <rect x="-56" y="-56" width="112" height="112" rx="26" fill="#0d2a63" stroke="url(#ci-accent)" stroke-width="4"/>
+      <path d="M-18 18 H-22 A14 14 0 0 1 -20 -8 A18 18 0 0 1 14 -12 A14 14 0 0 1 22 18 H18" stroke="#e8f4ff"/>
+      <path d="M0 26 V-2 M-10 8 L0 -2 L10 8" stroke="#e8f4ff"/>
+    </g>
+  </g>
+  <use href="#ci-ok" x="221" y="254"/>
+  <use href="#ci-ok" x="381" y="254"/>
+  <use href="#ci-ok" x="541" y="254"/>
+  <use href="#ci-ok" x="701" y="254"/>
+
+  <!-- rocket -->
+  <g transform="translate(1020 290) rotate(45)">
+    <path d="M-14 36 L0 92 L14 36 Z" fill="url(#ci-flame)"/>
+    <path d="M-22 6 L-42 40 L-20 32 Z M22 6 L42 40 L20 32 Z" fill="#6366f1"/>
+    <path d="M0 -72 C28 -46 30 -8 22 34 H-22 C-30 -8 -28 -46 0 -72 Z" fill="#0d2a63" stroke="url(#ci-accent)" stroke-width="5" stroke-linejoin="round"/>
+    <circle cy="-20" r="13" fill="#5cc8ff" stroke="#e8f4ff" stroke-width="3"/>
+  </g>
+  <g fill="#9fd6ff"><circle cx="1086" cy="190" r="3"/><circle cx="1110" cy="236" r="2.5"/><circle cx="1064" cy="150" r="2"/></g>
+</svg>

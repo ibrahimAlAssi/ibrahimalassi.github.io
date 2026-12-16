@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="An append-only stream of event blocks feeding several read model panels, with a replay loop">
+  <defs>
+    <linearGradient id="es-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b2150"/>
+      <stop offset="1" stop-color="#020611"/>
+    </linearGradient>
+    <radialGradient id="es-glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#3b82f6" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#3b82f6" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="es-accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#5cc8ff"/>
+      <stop offset="1" stop-color="#3b82f6"/>
+    </linearGradient>
+    <pattern id="es-dots" width="32" height="32" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.4" fill="#ffffff" fill-opacity="0.07"/>
+    </pattern>
+    <marker id="es-arr" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#818cf8"/>
+    </marker>
+    <g id="es-ev">
+      <rect x="-34" y="-44" width="68" height="88" rx="12" fill="#0d2a63" stroke="#4aa8ff" stroke-opacity="0.7" stroke-width="3"/>
+      <path d="M-18 -18 H18 M-18 0 H10 M-18 18 H14" stroke="#9fd6ff" stroke-opacity="0.6" stroke-width="4" stroke-linecap="round"/>
+    </g>
+  </defs>
+
+  <rect width="1200" height="600" fill="url(#es-bg)"/>
+  <rect width="1200" height="600" fill="url(#es-dots)"/>
+  <circle cx="520" cy="300" r="340" fill="url(#es-glow)"/>
+
+  <!-- event stream rail -->
+  <path d="M90 300 H760" stroke="#4aa8ff" stroke-opacity="0.35" stroke-width="4" stroke-dasharray="2 12" stroke-linecap="round"/>
+  <use href="#es-ev" x="150" y="300" opacity="0.45"/>
+  <use href="#es-ev" x="250" y="300" opacity="0.6"/>
+  <use href="#es-ev" x="350" y="300" opacity="0.75"/>
+  <use href="#es-ev" x="450" y="300" opacity="0.9"/>
+  <use href="#es-ev" x="550" y="300"/>
+  <!-- newest event being appended -->
+  <g transform="translate(660 300)">
+    <rect x="-38" y="-48" width="76" height="96" rx="14" fill="#13306f" stroke="url(#es-accent)" stroke-width="5"/>
+    <path d="M0 -18 V18 M-18 0 H18" stroke="#e8f4ff" stroke-width="6" stroke-linecap="round"/>
+  </g>
+  <g fill="#5cc8ff"><circle cx="150" cy="370" r="5"/><circle cx="250" cy="370" r="5"/><circle cx="350" cy="370" r="5"/><circle cx="450" cy="370" r="5"/><circle cx="550" cy="370" r="5"/><circle cx="660" cy="378" r="6"/></g>
+
+  <!-- fan out to projections -->
+  <g fill="none" stroke="#818cf8" stroke-width="4" stroke-linecap="round">
+    <path d="M705 300 C 790 300, 800 160, 880 160" marker-end="url(#es-arr)"/>
+    <path d="M705 300 H880" marker-end="url(#es-arr)"/>
+    <path d="M705 300 C 790 300, 800 440, 880 440" marker-end="url(#es-arr)"/>
+  </g>
+
+  <!-- read models -->
+  <g transform="translate(1000 160)">
+    <rect x="-100" y="-56" width="200" height="112" rx="18" fill="#ffffff" fill-opacity="0.04" stroke="#ffffff" stroke-opacity="0.14" stroke-width="2"/>
+    <g fill="#4aa8ff"><rect x="-70" y="10" width="22" height="30" rx="4"/><rect x="-38" y="-10" width="22" height="50" rx="4"/><rect x="-6" y="-26" width="22" height="66" rx="4"/><rect x="26" y="0" width="22" height="40" rx="4"/></g>
+  </g>
+  <g transform="translate(1000 300)">
+    <rect x="-100" y="-56" width="200" height="112" rx="18" fill="#ffffff" fill-opacity="0.04" stroke="#ffffff" stroke-opacity="0.14" stroke-width="2"/>
+    <g stroke="#9fd6ff" stroke-opacity="0.7" stroke-width="5" stroke-linecap="round"><path d="M-66 -24 H66 M-66 0 H40 M-66 24 H56"/></g>
+  </g>
+  <g transform="translate(1000 440)">
+    <rect x="-100" y="-56" width="200" height="112" rx="18" fill="#ffffff" fill-opacity="0.04" stroke="#ffffff" stroke-opacity="0.14" stroke-width="2"/>
+    <path d="M-66 24 L-26 -6 L6 12 L60 -28" fill="none" stroke="#34d399" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="60" cy="-28" r="7" fill="#34d399"/>
+  </g>
+
+  <!-- replay loop -->
+  <path d="M640 210 C 560 110, 240 110, 160 220" fill="none" stroke="#818cf8" stroke-opacity="0.8" stroke-width="4" stroke-linecap="round" stroke-dasharray="10 10" marker-end="url(#es-arr)"/>
+  <g transform="translate(400 128)">
+    <circle r="24" fill="#1e1b4b" stroke="#818cf8" stroke-width="3"/>
+    <path d="M-8 -11 L11 0 L-8 11 Z" fill="#c7d2fe"/>
+  </g>
+
+  <!-- version lock -->
+  <g transform="translate(660 470)">
+    <rect x="-24" y="-12" width="48" height="38" rx="8" fill="#3a2a06" stroke="#f59e0b" stroke-width="3"/>
+    <path d="M-13 -12 V-24 A13 13 0 0 1 13 -24 V-12" fill="none" stroke="#f59e0b" stroke-width="4"/>
+    <circle cx="0" cy="7" r="5" fill="#f59e0b"/>
+  </g>
+</svg>

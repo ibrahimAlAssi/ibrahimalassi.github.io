@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="Circuit breaker state machine: closed, open and half-open, with Redis holding the shared state">
+  <defs>
+    <linearGradient id="cbd-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b2150"/>
+      <stop offset="1" stop-color="#020611"/>
+    </linearGradient>
+    <pattern id="cbd-dots" width="32" height="32" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.4" fill="#ffffff" fill-opacity="0.06"/>
+    </pattern>
+    <marker id="cbd-arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#34d399"/>
+    </marker>
+    <marker id="cbd-arr-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#f87171"/>
+    </marker>
+    <marker id="cbd-arr-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#f59e0b"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="600" fill="url(#cbd-bg)"/>
+  <rect width="1200" height="600" fill="url(#cbd-dots)"/>
+
+  <g font-family="Inter, Segoe UI, Arial, sans-serif" font-weight="600" text-anchor="middle">
+    <!-- states -->
+    <circle cx="230" cy="250" r="105" fill="#06281f" stroke="#34d399" stroke-width="5"/>
+    <circle cx="830" cy="250" r="105" fill="#2a0d0d" stroke="#f87171" stroke-width="5"/>
+    <circle cx="530" cy="480" r="90" fill="#2a1a05" stroke="#f59e0b" stroke-width="5"/>
+    <text x="230" y="258" fill="#34d399" font-size="28">Closed</text>
+    <text x="830" y="258" fill="#f87171" font-size="28">Open</text>
+    <text x="530" y="488" fill="#f59e0b" font-size="26">Half-open</text>
+
+    <!-- closed self loop: success -->
+    <path d="M170 160 C 120 60, 340 60, 290 160" fill="none" stroke="#34d399" stroke-width="3" marker-end="url(#cbd-arr-g)"/>
+    <text x="230" y="70" fill="#34d399" font-size="18">2xx</text>
+
+    <!-- closed -> open -->
+    <path d="M335 230 H718" fill="none" stroke="#f87171" stroke-width="4" marker-end="url(#cbd-arr-r)"/>
+    <text x="530" y="215" fill="#f87171" font-size="19">fail ≥ N / 30s</text>
+
+    <!-- open -> half-open -->
+    <path d="M790 348 C 760 430, 700 470, 628 478" fill="none" stroke="#f59e0b" stroke-width="4" marker-end="url(#cbd-arr-a)"/>
+    <text x="800" y="450" fill="#f59e0b" font-size="19">cool-down</text>
+
+    <!-- half-open -> closed -->
+    <path d="M440 470 C 330 460, 260 420, 240 362" fill="none" stroke="#34d399" stroke-width="4" marker-end="url(#cbd-arr-g)"/>
+    <text x="300" y="470" fill="#34d399" font-size="19">probe ok</text>
+
+    <!-- half-open -> open -->
+    <path d="M560 395 C 620 330, 680 300, 722 290" fill="none" stroke="#f87171" stroke-width="4" marker-end="url(#cbd-arr-r)"/>
+    <text x="640" y="350" fill="#f87171" font-size="19">probe fail</text>
+
+    <!-- open fallback -->
+    <path d="M935 250 H1010" stroke="#f87171" stroke-width="3" stroke-dasharray="4 8"/>
+    <rect x="1010" y="215" width="150" height="70" rx="18" fill="#0d2a63" stroke="#818cf8" stroke-width="3"/>
+    <text x="1085" y="258" fill="#e8f4ff" font-size="22">fallback</text>
+
+    <!-- redis -->
+    <g transform="translate(1000 440)">
+      <ellipse cx="0" cy="-40" rx="110" ry="24" fill="#0d2a63" stroke="#5cc8ff" stroke-width="3"/>
+      <path d="M-110 -40 V50 A110 24 0 0 0 110 50 V-40" fill="#0d2a63" stroke="#5cc8ff" stroke-width="3"/>
+      <ellipse cx="0" cy="-40" rx="110" ry="24" fill="#123372" stroke="#5cc8ff" stroke-width="3"/>
+      <text x="0" y="-32" fill="#e8f4ff" font-size="22">Redis</text>
+      <g font-size="15" font-weight="500" fill="#9fd6ff">
+        <text x="0" y="8">failures</text>
+        <text x="0" y="30">open · tripped</text>
+        <text x="0" y="52">probe</text>
+      </g>
+    </g>
+  </g>
+</svg>

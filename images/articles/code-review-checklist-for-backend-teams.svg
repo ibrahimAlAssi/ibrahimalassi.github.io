@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="A code diff card beside a ticked checklist clipboard with a comment bubble">
+  <defs>
+    <linearGradient id="cr-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b2150"/>
+      <stop offset="1" stop-color="#020611"/>
+    </linearGradient>
+    <radialGradient id="cr-glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#3b82f6" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#3b82f6" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="cr-accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#5cc8ff"/>
+      <stop offset="1" stop-color="#3b82f6"/>
+    </linearGradient>
+    <linearGradient id="cr-indigo" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#818cf8"/>
+      <stop offset="1" stop-color="#6366f1"/>
+    </linearGradient>
+    <pattern id="cr-dots" width="32" height="32" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.4" fill="#ffffff" fill-opacity="0.07"/>
+    </pattern>
+    <g id="cr-tick">
+      <rect x="-15" y="-15" width="30" height="30" rx="8" fill="#0d2a63" stroke="#4aa8ff" stroke-width="3"/>
+      <path d="M-7 0 L-2 5 L8 -6" fill="none" stroke="#e8f4ff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </defs>
+
+  <rect width="1200" height="600" fill="url(#cr-bg)"/>
+  <rect width="1200" height="600" fill="url(#cr-dots)"/>
+  <circle cx="600" cy="300" r="340" fill="url(#cr-glow)"/>
+
+  <!-- diff card -->
+  <rect x="200" y="150" width="420" height="320" rx="26" fill="#ffffff" fill-opacity="0.035" stroke="#ffffff" stroke-opacity="0.12" stroke-width="2"/>
+  <g fill="#9fd6ff" fill-opacity="0.45">
+    <rect x="250" y="190" width="200" height="10" rx="5"/>
+    <rect x="250" y="225" width="150" height="10" rx="5"/>
+    <rect x="250" y="365" width="170" height="10" rx="5"/>
+    <rect x="250" y="400" width="230" height="10" rx="5"/>
+    <rect x="250" y="435" width="110" height="10" rx="5"/>
+  </g>
+  <rect x="216" y="250" width="388" height="40" rx="10" fill="#f87171" fill-opacity="0.12"/>
+  <rect x="216" y="296" width="388" height="58" rx="10" fill="#34d399" fill-opacity="0.12"/>
+  <path d="M232 270 H244" stroke="#f87171" stroke-width="4" stroke-linecap="round"/>
+  <rect x="260" y="265" width="210" height="10" rx="5" fill="#f87171" fill-opacity="0.75"/>
+  <path d="M232 314 H244 M238 308 V320 M232 336 H244 M238 330 V342" stroke="#34d399" stroke-width="4" stroke-linecap="round"/>
+  <rect x="260" y="309" width="240" height="10" rx="5" fill="#34d399" fill-opacity="0.75"/>
+  <rect x="260" y="331" width="170" height="10" rx="5" fill="#34d399" fill-opacity="0.75"/>
+
+  <!-- comment bubble -->
+  <g transform="translate(560 150)">
+    <path d="M-70 -48 H70 Q90 -48 90 -28 V18 Q90 38 70 38 H-20 L-48 64 L-44 38 H-70 Q-90 38 -90 18 V-28 Q-90 -48 -70 -48 Z" fill="#16316b" stroke="url(#cr-indigo)" stroke-width="4" stroke-linejoin="round"/>
+    <g fill="#e8f4ff"><circle cx="-30" cy="-5" r="8"/><circle cy="-5" r="8"/><circle cx="30" cy="-5" r="8"/></g>
+  </g>
+
+  <!-- checklist clipboard -->
+  <g>
+    <rect x="700" y="150" width="290" height="340" rx="26" fill="#0d2a63" stroke="url(#cr-accent)" stroke-width="4"/>
+    <rect x="785" y="128" width="120" height="44" rx="14" fill="#2c5cc5" stroke="#9fd6ff" stroke-opacity="0.6" stroke-width="2"/>
+    <circle cx="845" cy="150" r="7" fill="#0d2a63"/>
+    <use href="#cr-tick" x="752" y="222"/>
+    <use href="#cr-tick" x="752" y="282"/>
+    <use href="#cr-tick" x="752" y="342"/>
+    <rect x="737" y="387" width="30" height="30" rx="8" fill="#0d2a63" stroke="#4aa8ff" stroke-opacity="0.5" stroke-width="3"/>
+    <g fill="#9fd6ff">
+      <rect x="786" y="217" width="160" height="10" rx="5" fill-opacity="0.6"/>
+      <rect x="786" y="277" width="130" height="10" rx="5" fill-opacity="0.6"/>
+      <rect x="786" y="337" width="150" height="10" rx="5" fill-opacity="0.6"/>
+      <rect x="786" y="397" width="110" height="10" rx="5" fill-opacity="0.3"/>
+    </g>
+  </g>
+</svg>

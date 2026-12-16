@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="A signed envelope travelling from one server to another, with a retry loop and a delivered check">
+  <defs>
+    <linearGradient id="wh-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b2150"/>
+      <stop offset="1" stop-color="#020611"/>
+    </linearGradient>
+    <radialGradient id="wh-glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#3b82f6" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#3b82f6" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="wh-accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#5cc8ff"/>
+      <stop offset="1" stop-color="#3b82f6"/>
+    </linearGradient>
+    <linearGradient id="wh-path" x1="300" y1="0" x2="900" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#4aa8ff"/>
+      <stop offset="1" stop-color="#5cc8ff"/>
+    </linearGradient>
+    <pattern id="wh-dots" width="32" height="32" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.4" fill="#ffffff" fill-opacity="0.07"/>
+    </pattern>
+    <g id="wh-srv">
+      <rect x="-75" y="-110" width="150" height="220" rx="24" fill="#ffffff" fill-opacity="0.035" stroke="#ffffff" stroke-opacity="0.12" stroke-width="2"/>
+      <g fill="#0d2a63" stroke="#4aa8ff" stroke-opacity="0.6" stroke-width="2">
+        <rect x="-50" y="-82" width="100" height="40" rx="10"/>
+        <rect x="-50" y="-20" width="100" height="40" rx="10"/>
+        <rect x="-50" y="42" width="100" height="40" rx="10"/>
+      </g>
+      <g stroke="#4aa8ff" stroke-opacity="0.5" stroke-width="4" stroke-linecap="round">
+        <path d="M0 -62 H34 M0 0 H34 M0 62 H34"/>
+      </g>
+    </g>
+    <marker id="wh-arr" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#818cf8"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="600" fill="url(#wh-bg)"/>
+  <rect width="1200" height="600" fill="url(#wh-dots)"/>
+  <circle cx="600" cy="300" r="330" fill="url(#wh-glow)"/>
+
+  <!-- servers -->
+  <use href="#wh-srv" x="230" y="320"/>
+  <use href="#wh-srv" x="970" y="320"/>
+  <g fill="#5cc8ff"><circle cx="200" cy="258" r="6"/><circle cx="200" cy="320" r="6"/><circle cx="200" cy="382" r="6"/></g>
+  <g fill="#818cf8"><circle cx="940" cy="258" r="6"/><circle cx="940" cy="320" r="6"/><circle cx="940" cy="382" r="6"/></g>
+
+  <!-- delivery path -->
+  <path d="M305 250 C 420 80, 780 80, 895 250" fill="none" stroke="url(#wh-path)" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 12"/>
+  <circle cx="305" cy="250" r="7" fill="#5cc8ff"/>
+  <circle cx="895" cy="250" r="7" fill="#5cc8ff"/>
+
+  <!-- signed envelope -->
+  <g transform="translate(600 175)">
+    <rect x="-86" y="-56" width="172" height="112" rx="14" fill="#0d2a63" stroke="url(#wh-accent)" stroke-width="5"/>
+    <path d="M-80 -48 L0 14 L80 -48" fill="none" stroke="#9fd6ff" stroke-opacity="0.8" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M-80 48 L-28 -6 M80 48 L28 -6" stroke="#4aa8ff" stroke-opacity="0.45" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="0" cy="20" r="28" fill="#6366f1" stroke="#c7d2fe" stroke-opacity="0.7" stroke-width="3"/>
+    <g fill="none" stroke="#e8f4ff" stroke-width="4" stroke-linecap="round">
+      <circle cx="-8" cy="20" r="8"/>
+      <path d="M0 20 H16 M10 20 V28 M16 20 V26"/>
+    </g>
+  </g>
+
+  <!-- retry loop -->
+  <g fill="none" stroke="#818cf8" stroke-width="5" stroke-linecap="round">
+    <path d="M555 380 A48 48 0 0 1 640 346" marker-end="url(#wh-arr)"/>
+    <path d="M645 400 A48 48 0 0 1 560 434" marker-end="url(#wh-arr)"/>
+  </g>
+  <g stroke="#818cf8" stroke-opacity="0.55" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 12" fill="none">
+    <path d="M305 395 C 400 395, 460 390, 530 390"/>
+    <path d="M670 390 C 740 390, 800 395, 895 395"/>
+  </g>
+  <g fill="#9fd6ff"><circle cx="600" cy="390" r="7"/></g>
+
+  <!-- delivered -->
+  <g transform="translate(1045 210)">
+    <circle r="26" fill="#06281f" stroke="#34d399" stroke-width="4"/>
+    <path d="M-11 1 L-3 9 L12 -7" fill="none" stroke="#34d399" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

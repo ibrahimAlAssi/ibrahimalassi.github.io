@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="Coins and a balanced double-entry ledger protected by a padlock">
+  <defs>
+    <linearGradient id="mn-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b2150"/>
+      <stop offset="1" stop-color="#020611"/>
+    </linearGradient>
+    <radialGradient id="mn-glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#3b82f6" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#3b82f6" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="mn-accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#5cc8ff"/>
+      <stop offset="1" stop-color="#3b82f6"/>
+    </linearGradient>
+    <linearGradient id="mn-cyl" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#1d3f86"/>
+      <stop offset="0.5" stop-color="#2c5cc5"/>
+      <stop offset="1" stop-color="#16316b"/>
+    </linearGradient>
+    <pattern id="mn-dots" width="32" height="32" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.4" fill="#ffffff" fill-opacity="0.07"/>
+    </pattern>
+    <g id="mn-coin">
+      <path d="M-58 0 v16 a58 17 0 0 0 116 0 v-16" fill="url(#mn-cyl)" stroke="#7cc4ff" stroke-opacity="0.4" stroke-width="2"/>
+      <ellipse rx="58" ry="17" fill="#3a74e0" stroke="#9fd6ff" stroke-opacity="0.6" stroke-width="2"/>
+    </g>
+    <g id="mn-rows" fill="#9fd6ff">
+      <rect width="60" height="10" rx="5" fill-opacity="0.35"/>
+      <rect x="92" width="44" height="10" rx="5" fill-opacity="0.7"/>
+      <rect y="40" width="76" height="10" rx="5" fill-opacity="0.35"/>
+      <rect x="100" y="40" width="36" height="10" rx="5" fill-opacity="0.7"/>
+      <rect y="80" width="52" height="10" rx="5" fill-opacity="0.35"/>
+      <rect x="84" y="80" width="52" height="10" rx="5" fill-opacity="0.7"/>
+      <rect y="120" width="68" height="10" rx="5" fill-opacity="0.35"/>
+      <rect x="96" y="120" width="40" height="10" rx="5" fill-opacity="0.7"/>
+      <rect x="0" y="152" width="136" height="3" rx="1.5" fill="#4aa8ff"/>
+      <rect x="76" y="168" width="60" height="14" rx="7" fill="#5cc8ff"/>
+    </g>
+  </defs>
+
+  <rect width="1200" height="600" fill="url(#mn-bg)"/>
+  <rect width="1200" height="600" fill="url(#mn-dots)"/>
+  <circle cx="600" cy="300" r="330" fill="url(#mn-glow)"/>
+
+  <!-- ledger book -->
+  <g>
+    <path d="M410 196 Q505 176 600 200 Q695 176 790 196 V452 Q695 432 600 456 Q505 432 410 452 Z" fill="#0d2a63" stroke="url(#mn-accent)" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M430 206 Q515 190 590 210 V438 Q515 420 430 436 Z" fill="#ffffff" fill-opacity="0.035" stroke="#ffffff" stroke-opacity="0.12" stroke-width="2"/>
+    <path d="M610 210 Q685 190 770 206 V436 Q685 420 610 438 Z" fill="#ffffff" fill-opacity="0.035" stroke="#ffffff" stroke-opacity="0.12" stroke-width="2"/>
+    <line x1="600" y1="200" x2="600" y2="456" stroke="#4aa8ff" stroke-opacity="0.8" stroke-width="3"/>
+    <use href="#mn-rows" x="444" y="232"/>
+    <use href="#mn-rows" x="620" y="232"/>
+    <!-- balanced -->
+    <circle cx="600" cy="407" r="17" fill="#04231a" stroke="#34d399" stroke-width="3"/>
+    <path d="M591 402 H609 M591 412 H609" stroke="#34d399" stroke-width="3.5" stroke-linecap="round"/>
+  </g>
+
+  <!-- coins -->
+  <g>
+    <use href="#mn-coin" x="250" y="430"/>
+    <use href="#mn-coin" x="250" y="404"/>
+    <use href="#mn-coin" x="250" y="378"/>
+    <use href="#mn-coin" x="250" y="352"/>
+    <g transform="translate(262 236)">
+      <circle r="64" fill="#0d2a63" stroke="url(#mn-accent)" stroke-width="5"/>
+      <circle r="48" fill="url(#mn-accent)" fill-opacity="0.18"/>
+      <path d="M17 -18 C10 -27 -18 -27 -18 -11 C-18 4 18 -3 18 13 C18 29 -12 29 -20 18" fill="none" stroke="#e8f4ff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M0 -38 V38" stroke="#e8f4ff" stroke-width="7" stroke-linecap="round"/>
+    </g>
+  </g>
+
+  <!-- padlock -->
+  <g transform="translate(950 320)">
+    <path d="M-44 -30 V-62 A44 44 0 0 1 44 -62 V-30" fill="none" stroke="#4aa8ff" stroke-width="14" stroke-linecap="round"/>
+    <rect x="-72" y="-34" width="144" height="122" rx="22" fill="#0d2a63" stroke="url(#mn-accent)" stroke-width="5"/>
+    <rect x="-56" y="-18" width="112" height="90" rx="14" fill="url(#mn-accent)" fill-opacity="0.18"/>
+    <circle cy="16" r="13" fill="#e8f4ff"/>
+    <path d="M0 20 V46" stroke="#e8f4ff" stroke-width="10" stroke-linecap="round"/>
+  </g>
+  <path d="M340 320 H390" stroke="#4aa8ff" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 12"/>
+  <path d="M810 320 H860" stroke="#4aa8ff" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 12"/>
+</svg>

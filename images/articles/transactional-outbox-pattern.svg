@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="A database cylinder and an outbox tray feeding a stream of messages into a queue, sealed together by one transaction ring">
+  <defs>
+    <linearGradient id="ob-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b2150"/>
+      <stop offset="1" stop-color="#020611"/>
+    </linearGradient>
+    <radialGradient id="ob-glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#3b82f6" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#3b82f6" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ob-accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#5cc8ff"/>
+      <stop offset="1" stop-color="#3b82f6"/>
+    </linearGradient>
+    <linearGradient id="ob-flow" x1="420" y1="0" x2="1000" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#4aa8ff"/>
+      <stop offset="1" stop-color="#818cf8"/>
+    </linearGradient>
+    <pattern id="ob-dots" width="32" height="32" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.4" fill="#ffffff" fill-opacity="0.07"/>
+    </pattern>
+    <g id="ob-msg">
+      <rect x="-26" y="-18" width="52" height="36" rx="8" fill="#0d2a63" stroke="#5cc8ff" stroke-width="3"/>
+      <path d="M-20 -12 L0 4 L20 -12" fill="none" stroke="#9fd6ff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+    </g>
+  </defs>
+
+  <rect width="1200" height="600" fill="url(#ob-bg)"/>
+  <rect width="1200" height="600" fill="url(#ob-dots)"/>
+  <circle cx="520" cy="300" r="340" fill="url(#ob-glow)"/>
+
+  <!-- transaction ring -->
+  <rect x="120" y="120" width="380" height="360" rx="40" fill="#ffffff" fill-opacity="0.03" stroke="url(#ob-accent)" stroke-width="4" stroke-dasharray="14 10"/>
+
+  <!-- database -->
+  <g transform="translate(230 300)">
+    <path d="M-70 -90 V90 A70 22 0 0 0 70 90 V-90" fill="#0d2a63" stroke="#4aa8ff" stroke-opacity="0.7" stroke-width="3"/>
+    <ellipse cx="0" cy="-90" rx="70" ry="22" fill="#123574" stroke="#5cc8ff" stroke-width="3"/>
+    <path d="M-70 -30 A70 22 0 0 0 70 -30 M-70 30 A70 22 0 0 0 70 30" fill="none" stroke="#4aa8ff" stroke-opacity="0.5" stroke-width="3"/>
+  </g>
+
+  <!-- outbox tray -->
+  <g transform="translate(400 300)">
+    <rect x="-60" y="-100" width="120" height="200" rx="18" fill="#0d2a63" stroke="#818cf8" stroke-width="3"/>
+    <g fill="#4aa8ff" fill-opacity="0.85">
+      <rect x="-40" y="-76" width="80" height="22" rx="6"/>
+      <rect x="-40" y="-40" width="80" height="22" rx="6"/>
+      <rect x="-40" y="-4" width="80" height="22" rx="6" fill="#818cf8"/>
+      <rect x="-40" y="32" width="80" height="22" rx="6" fill-opacity="0.35"/>
+    </g>
+    <circle cx="0" cy="78" r="9" fill="#34d399"/>
+  </g>
+
+  <!-- link db to outbox -->
+  <path d="M300 300 H340" stroke="#5cc8ff" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- relay flow -->
+  <path d="M470 300 C 600 300, 640 200, 760 200 S 900 300, 980 300" fill="none" stroke="url(#ob-flow)" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 14"/>
+  <use href="#ob-msg" x="600" y="272"/>
+  <use href="#ob-msg" x="760" y="200"/>
+  <use href="#ob-msg" x="900" y="272"/>
+
+  <!-- relay gear -->
+  <g transform="translate(680 410)" fill="none" stroke="#818cf8" stroke-width="5" stroke-linecap="round">
+    <circle r="30"/>
+    <circle r="10" fill="#818cf8"/>
+    <path d="M0 -44 V-34 M0 34 V44 M-44 0 H-34 M34 0 H44 M-31 -31 L-24 -24 M24 24 L31 31 M-31 31 L-24 24 M24 -24 L31 -31"/>
+  </g>
+
+  <!-- queue -->
+  <g transform="translate(1040 300)">
+    <rect x="-60" y="-120" width="120" height="240" rx="22" fill="#ffffff" fill-opacity="0.035" stroke="#ffffff" stroke-opacity="0.14" stroke-width="2"/>
+    <g fill="#0d2a63" stroke="#4aa8ff" stroke-opacity="0.7" stroke-width="2">
+      <rect x="-40" y="-96" width="80" height="34" rx="8"/>
+      <rect x="-40" y="-50" width="80" height="34" rx="8"/>
+      <rect x="-40" y="-4" width="80" height="34" rx="8"/>
+      <rect x="-40" y="42" width="80" height="34" rx="8"/>
+    </g>
+  </g>
+
+  <!-- ok marker -->
+  <g transform="translate(1110 150)">
+    <circle r="24" fill="#06281f" stroke="#34d399" stroke-width="4"/>
+    <path d="M-10 1 L-3 8 L11 -7" fill="none" stroke="#34d399" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

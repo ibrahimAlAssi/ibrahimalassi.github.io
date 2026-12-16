@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="A server calling an external service through an open circuit switch, with retry loops and a stopwatch">
+  <defs>
+    <linearGradient id="cb-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b2150"/>
+      <stop offset="1" stop-color="#020611"/>
+    </linearGradient>
+    <radialGradient id="cb-glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#3b82f6" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#3b82f6" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="cb-accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#5cc8ff"/>
+      <stop offset="1" stop-color="#3b82f6"/>
+    </linearGradient>
+    <pattern id="cb-dots" width="32" height="32" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.4" fill="#ffffff" fill-opacity="0.07"/>
+    </pattern>
+    <marker id="cb-arr" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#818cf8"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="600" fill="url(#cb-bg)"/>
+  <rect width="1200" height="600" fill="url(#cb-dots)"/>
+  <circle cx="600" cy="300" r="340" fill="url(#cb-glow)"/>
+
+  <!-- app server -->
+  <g transform="translate(220 320)">
+    <rect x="-80" y="-115" width="160" height="230" rx="24" fill="#ffffff" fill-opacity="0.035" stroke="#ffffff" stroke-opacity="0.12" stroke-width="2"/>
+    <g fill="#0d2a63" stroke="#4aa8ff" stroke-opacity="0.6" stroke-width="2">
+      <rect x="-54" y="-86" width="108" height="42" rx="10"/><rect x="-54" y="-21" width="108" height="42" rx="10"/><rect x="-54" y="44" width="108" height="42" rx="10"/>
+    </g>
+    <g fill="#5cc8ff"><circle cx="-30" cy="-65" r="6"/><circle cx="-30" cy="0" r="6"/><circle cx="-30" cy="65" r="6"/></g>
+  </g>
+
+  <!-- external cloud -->
+  <g transform="translate(975 320)">
+    <path d="M-110 50 A55 55 0 0 1 -80 -40 A75 75 0 0 1 50 -70 A60 60 0 0 1 120 10 A45 45 0 0 1 100 90 H-80 A45 45 0 0 1 -110 50 Z" fill="#0d2a63" stroke="#818cf8" stroke-opacity="0.8" stroke-width="4"/>
+    <circle cx="0" cy="15" r="30" fill="#2a1a05" stroke="#f59e0b" stroke-width="4"/>
+    <path d="M0 -2 V20" stroke="#f59e0b" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="0" cy="32" r="4" fill="#f59e0b"/>
+  </g>
+
+  <!-- wires and open switch -->
+  <path d="M300 320 H520" stroke="url(#cb-accent)" stroke-width="6" stroke-linecap="round"/>
+  <path d="M680 320 H865" stroke="#4aa8ff" stroke-opacity="0.45" stroke-width="6" stroke-linecap="round" stroke-dasharray="4 14"/>
+  <circle cx="520" cy="320" r="14" fill="#0d2a63" stroke="#5cc8ff" stroke-width="5"/>
+  <circle cx="680" cy="320" r="14" fill="#0d2a63" stroke="#5cc8ff" stroke-width="5"/>
+  <path d="M530 312 L660 230" stroke="#e8f4ff" stroke-width="9" stroke-linecap="round"/>
+  <circle cx="660" cy="230" r="8" fill="#e8f4ff"/>
+
+  <!-- retry arcs -->
+  <g fill="none" stroke="#818cf8" stroke-width="4" stroke-linecap="round">
+    <path d="M330 420 C 420 520, 560 520, 640 440" marker-end="url(#cb-arr)" stroke-opacity="0.9"/>
+    <path d="M330 440 C 440 570, 640 570, 760 450" marker-end="url(#cb-arr)" stroke-opacity="0.55"/>
+    <path d="M330 460 C 460 610, 720 610, 880 460" marker-end="url(#cb-arr)" stroke-opacity="0.3"/>
+  </g>
+
+  <!-- stopwatch -->
+  <g transform="translate(600 130)">
+    <circle r="62" fill="#0d2a63" stroke="url(#cb-accent)" stroke-width="6"/>
+    <rect x="-14" y="-88" width="28" height="18" rx="5" fill="#5cc8ff"/>
+    <path d="M0 -62 A62 62 0 0 1 53.7 31 L0 0 Z" fill="#5cc8ff" fill-opacity="0.25"/>
+    <path d="M0 0 L0 -44" stroke="#e8f4ff" stroke-width="6" stroke-linecap="round"/>
+    <path d="M0 0 L30 18" stroke="#9fd6ff" stroke-width="5" stroke-linecap="round"/>
+    <circle r="7" fill="#e8f4ff"/>
+  </g>
+
+  <!-- shield fallback -->
+  <g transform="translate(220 140)">
+    <path d="M0 -44 L38 -30 V4 C38 30 18 46 0 54 C-18 46 -38 30 -38 4 V-30 Z" fill="#06281f" stroke="#34d399" stroke-width="4"/>
+    <path d="M-14 4 L-4 14 L16 -8" fill="none" stroke="#34d399" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

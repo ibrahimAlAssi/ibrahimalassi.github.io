@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="Flame graph of the invoice request: a wide NumberFormatter frame dominates CPU time, and a wide select frame shows database waiting repeated per row">
+  <defs>
+    <linearGradient id="pfd-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b2150"/>
+      <stop offset="1" stop-color="#020611"/>
+    </linearGradient>
+    <pattern id="pfd-dots" width="32" height="32" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.4" fill="#ffffff" fill-opacity="0.06"/>
+    </pattern>
+    <pattern id="pfd-wait" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="12" height="12" fill="#1e1b4b"/>
+      <rect width="5" height="12" fill="#818cf8" fill-opacity="0.45"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="600" fill="url(#pfd-bg)"/>
+  <rect width="1200" height="600" fill="url(#pfd-dots)"/>
+
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="17" font-weight="600" stroke-width="2">
+    <!-- level 0 -->
+    <rect x="60" y="500" width="1080" height="46" rx="6" fill="#1e3a8a" stroke="#020611"/>
+    <text x="80" y="529" fill="#dbeafe" stroke="none">Kernel::handle</text>
+    <!-- level 1 -->
+    <rect x="60" y="450" width="140" height="46" rx="6" fill="#1d4ed8" stroke="#020611"/>
+    <text x="74" y="479" fill="#dbeafe" stroke="none">Middleware</text>
+    <rect x="204" y="450" width="936" height="46" rx="6" fill="#1d4ed8" stroke="#020611"/>
+    <text x="220" y="479" fill="#dbeafe" stroke="none">Router</text>
+    <!-- level 2 -->
+    <rect x="204" y="400" width="936" height="46" rx="6" fill="#2563eb" stroke="#020611"/>
+    <text x="220" y="429" fill="#e0f2fe" stroke="none">InvoiceController::index</text>
+    <!-- level 3 -->
+    <rect x="204" y="350" width="120" height="46" rx="6" fill="#3b82f6" stroke="#020611"/>
+    <text x="216" y="379" fill="#e0f2fe" stroke="none">Query</text>
+    <rect x="328" y="350" width="812" height="46" rx="6" fill="#3b82f6" stroke="#020611"/>
+    <text x="344" y="379" fill="#e0f2fe" stroke="none">InvoiceResource::toArray</text>
+    <!-- level 4 -->
+    <rect x="328" y="300" width="500" height="46" rx="6" fill="#4aa8ff" stroke="#020611"/>
+    <text x="344" y="329" fill="#082f49" stroke="none">Money::format</text>
+    <rect x="832" y="300" width="308" height="46" rx="6" fill="#4aa8ff" stroke="#020611"/>
+    <text x="848" y="329" fill="#082f49" stroke="none">customer (lazy)</text>
+    <!-- level 5 -->
+    <rect x="328" y="250" width="440" height="46" rx="6" fill="#f59e0b" stroke="#fde68a" stroke-width="3"/>
+    <text x="344" y="279" fill="#3a2a06" stroke="none">NumberFormatter::__construct</text>
+    <rect x="772" y="250" width="56" height="46" rx="6" fill="#5cc8ff" stroke="#020611"/>
+    <rect x="832" y="250" width="290" height="46" rx="6" fill="url(#pfd-wait)" stroke="#818cf8"/>
+    <text x="848" y="279" fill="#e0e7ff" stroke="none">Connection::select</text>
+    <!-- level 6 -->
+    <rect x="328" y="200" width="380" height="46" rx="6" fill="#fbbf24" stroke="#020611"/>
+    <text x="344" y="229" fill="#3a2a06" stroke="none">ICU locale load</text>
+  </g>
+
+  <!-- callouts -->
+  <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="20" font-weight="600">
+    <path d="M520 196 V130" stroke="#f59e0b" stroke-width="3"/>
+    <rect x="410" y="80" width="220" height="50" rx="12" fill="#3a2a06" stroke="#f59e0b" stroke-width="2"/>
+    <text x="520" y="112" fill="#fde68a" text-anchor="middle">CPU x 2000</text>
+
+    <path d="M977 246 V130" stroke="#818cf8" stroke-width="3"/>
+    <rect x="860" y="80" width="234" height="50" rx="12" fill="#1e1b4b" stroke="#818cf8" stroke-width="2"/>
+    <text x="977" y="112" fill="#e0e7ff" text-anchor="middle">DB wait x 500</text>
+  </g>
+
+  <!-- legend -->
+  <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="17" fill="#cbd5e1">
+    <rect x="60" y="80" width="24" height="24" rx="4" fill="#f59e0b"/>
+    <text x="94" y="98">CPU</text>
+    <rect x="60" y="116" width="24" height="24" rx="4" fill="url(#pfd-wait)" stroke="#818cf8"/>
+    <text x="94" y="134">I/O wait</text>
+    <path d="M60 175 H300" stroke="#9fd6ff" stroke-opacity="0.5" stroke-width="2"/>
+    <path d="M292 169 L304 175 L292 181" fill="none" stroke="#9fd6ff" stroke-opacity="0.7" stroke-width="2"/>
+    <text x="60" y="198" font-size="15">% samples</text>
+  </g>
+</svg>

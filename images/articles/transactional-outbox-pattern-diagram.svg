@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="Outbox flow: API writes orders and outbox in one transaction, relay publishes to queue, consumers deduplicate">
+  <defs>
+    <linearGradient id="obd-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b2150"/>
+      <stop offset="1" stop-color="#020611"/>
+    </linearGradient>
+    <pattern id="obd-dots" width="32" height="32" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.4" fill="#ffffff" fill-opacity="0.06"/>
+    </pattern>
+    <marker id="obd-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#5cc8ff"/>
+    </marker>
+    <marker id="obd-arr2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#818cf8"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="600" fill="url(#obd-bg)"/>
+  <rect width="1200" height="600" fill="url(#obd-dots)"/>
+
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="22" fill="#e8f4ff" text-anchor="middle">
+    <!-- API -->
+    <rect x="50" y="250" width="150" height="100" rx="16" fill="#0d2a63" stroke="#5cc8ff" stroke-width="3"/>
+    <text x="125" y="308">API</text>
+
+    <!-- transaction box -->
+    <rect x="260" y="110" width="300" height="380" rx="24" fill="#ffffff" fill-opacity="0.03" stroke="#5cc8ff" stroke-width="3" stroke-dasharray="12 8"/>
+    <text x="410" y="150" font-size="18" fill="#9fd6ff">DB TX</text>
+    <rect x="300" y="180" width="220" height="110" rx="14" fill="#0d2a63" stroke="#4aa8ff" stroke-width="3"/>
+    <text x="410" y="243">orders</text>
+    <rect x="300" y="330" width="220" height="120" rx="14" fill="#0d2a63" stroke="#818cf8" stroke-width="3"/>
+    <text x="410" y="378">outbox</text>
+    <g fill="#818cf8"><rect x="330" y="398" width="160" height="12" rx="4"/><rect x="330" y="418" width="160" height="12" rx="4" fill-opacity="0.5"/></g>
+
+    <!-- relay -->
+    <rect x="630" y="340" width="160" height="100" rx="16" fill="#0d2a63" stroke="#818cf8" stroke-width="3"/>
+    <text x="710" y="398">Relay</text>
+
+    <!-- queue -->
+    <rect x="860" y="250" width="130" height="100" rx="16" fill="#0d2a63" stroke="#5cc8ff" stroke-width="3"/>
+    <text x="925" y="308">Queue</text>
+
+    <!-- consumers -->
+    <rect x="1040" y="140" width="130" height="80" rx="14" fill="#0d2a63" stroke="#4aa8ff" stroke-width="3"/>
+    <text x="1105" y="188" font-size="18">Worker</text>
+    <rect x="1040" y="260" width="130" height="80" rx="14" fill="#0d2a63" stroke="#4aa8ff" stroke-width="3"/>
+    <text x="1105" y="308" font-size="18">Worker</text>
+    <rect x="1040" y="380" width="130" height="80" rx="14" fill="#0d2a63" stroke="#4aa8ff" stroke-width="3"/>
+    <text x="1105" y="428" font-size="18">Worker</text>
+    <text x="1105" y="500" font-size="16" fill="#34d399">event_id</text>
+  </g>
+
+  <g fill="none" stroke-width="4" stroke-linecap="round">
+    <path d="M200 285 C 240 285, 250 235, 292 235" stroke="#5cc8ff" marker-end="url(#obd-arr)"/>
+    <path d="M200 315 C 240 315, 250 390, 292 390" stroke="#5cc8ff" marker-end="url(#obd-arr)"/>
+    <path d="M520 390 H622" stroke="#818cf8" stroke-dasharray="3 10" marker-end="url(#obd-arr2)"/>
+    <path d="M790 370 C 830 370, 830 300, 852 300" stroke="#818cf8" marker-end="url(#obd-arr2)"/>
+    <path d="M990 300 C 1015 300, 1010 180, 1032 180" stroke="#5cc8ff" marker-end="url(#obd-arr)"/>
+    <path d="M990 300 H1032" stroke="#5cc8ff" marker-end="url(#obd-arr)"/>
+    <path d="M990 300 C 1015 300, 1010 420, 1032 420" stroke="#5cc8ff" marker-end="url(#obd-arr)"/>
+  </g>
+
+  <!-- retry loop on relay -->
+  <path d="M680 440 A34 34 0 1 0 740 440" fill="none" stroke="#fbbf24" stroke-width="4" stroke-linecap="round" marker-end="url(#obd-arr2)"/>
+
+  <!-- commit check -->
+  <g transform="translate(540 120)">
+    <circle r="20" fill="#06281f" stroke="#34d399" stroke-width="4"/>
+    <path d="M-9 1 L-3 7 L10 -6" fill="none" stroke="#34d399" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

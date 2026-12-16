@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="Spiky traffic flowing into a queue of jobs that steady worker gears process, with a cache cube above">
+  <defs>
+    <linearGradient id="rq-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b2150"/>
+      <stop offset="1" stop-color="#020611"/>
+    </linearGradient>
+    <radialGradient id="rq-glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#3b82f6" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#3b82f6" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="rq-accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#5cc8ff"/>
+      <stop offset="1" stop-color="#3b82f6"/>
+    </linearGradient>
+    <linearGradient id="rq-cyl" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#1d3f86"/>
+      <stop offset="0.5" stop-color="#2c5cc5"/>
+      <stop offset="1" stop-color="#16316b"/>
+    </linearGradient>
+    <pattern id="rq-dots" width="32" height="32" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.4" fill="#ffffff" fill-opacity="0.07"/>
+    </pattern>
+    <g id="rq-job">
+      <rect x="-26" y="-26" width="52" height="52" rx="11" fill="#16316b" stroke="#5cc8ff" stroke-opacity="0.75" stroke-width="2.5"/>
+      <rect x="-14" y="-4" width="28" height="8" rx="4" fill="#9fd6ff" fill-opacity="0.6"/>
+    </g>
+    <g id="rq-gear">
+      <circle r="46" fill="none" stroke="#4aa8ff" stroke-width="14" stroke-dasharray="12.04 12.04"/>
+      <circle r="41" fill="#16316b" stroke="url(#rq-accent)" stroke-width="4"/>
+      <circle r="13" fill="#0d2a63" stroke="#9fd6ff" stroke-width="4"/>
+    </g>
+    <linearGradient id="rq-area" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5cc8ff" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#5cc8ff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="600" fill="url(#rq-bg)"/>
+  <rect width="1200" height="600" fill="url(#rq-dots)"/>
+  <circle cx="600" cy="300" r="330" fill="url(#rq-glow)"/>
+
+  <!-- traffic spike chart -->
+  <rect x="90" y="175" width="300" height="250" rx="26" fill="#ffffff" fill-opacity="0.035" stroke="#ffffff" stroke-opacity="0.12" stroke-width="2"/>
+  <path d="M115 375 L145 362 L170 368 L195 340 L218 352 L242 205 L262 330 L286 250 L308 356 L335 342 L365 352 V395 H115 Z" fill="url(#rq-area)"/>
+  <path d="M115 375 L145 362 L170 368 L195 340 L218 352 L242 205 L262 330 L286 250 L308 356 L335 342 L365 352" fill="none" stroke="url(#rq-accent)" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="242" cy="205" r="8" fill="#e8f4ff"/>
+
+  <!-- into the queue -->
+  <g stroke="#4aa8ff" stroke-width="4" stroke-linecap="round" fill="none">
+    <path d="M400 300 H438" stroke-dasharray="2 10"/>
+    <path d="M770 300 H812" stroke-dasharray="2 10"/>
+  </g>
+
+  <!-- queue tube with jobs -->
+  <rect x="450" y="245" width="310" height="110" rx="55" fill="#ffffff" fill-opacity="0.035" stroke="#4aa8ff" stroke-opacity="0.55" stroke-width="2.5"/>
+  <use href="#rq-job" x="508" y="300" opacity="0.45"/>
+  <use href="#rq-job" x="572" y="300" opacity="0.65"/>
+  <use href="#rq-job" x="636" y="300" opacity="0.85"/>
+  <use href="#rq-job" x="700" y="300"/>
+
+  <!-- cache cube above the queue -->
+  <path d="M605 205 V240" stroke="#818cf8" stroke-width="3" stroke-dasharray="3 8" stroke-linecap="round"/>
+  <g stroke="#e8f4ff" stroke-opacity="0.5" stroke-width="2" stroke-linejoin="round">
+    <path d="M605 100 L650 122 L605 144 L560 122 Z" fill="#a5b4fc"/>
+    <path d="M560 122 L605 144 V196 L560 174 Z" fill="#6366f1"/>
+    <path d="M650 122 L605 144 V196 L650 174 Z" fill="#4338ca"/>
+  </g>
+
+  <!-- steady workers -->
+  <use href="#rq-gear" x="895" y="275"/>
+  <use href="#rq-gear" transform="translate(958 340) scale(0.7) rotate(15)"/>
+  <path d="M1008 300 H1056" stroke="#34d399" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 10"/>
+  <g transform="translate(1080 300)">
+    <circle r="20" fill="#06261c" stroke="#34d399" stroke-width="3"/>
+    <path d="M-8 0 L-2 7 L9 -6" fill="none" stroke="#34d399" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

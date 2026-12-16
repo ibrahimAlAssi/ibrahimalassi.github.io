@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="One shared database with rows tagged by tenant, weighed against several small separate databases">
+  <defs>
+    <linearGradient id="sd-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b2150"/>
+      <stop offset="1" stop-color="#020611"/>
+    </linearGradient>
+    <radialGradient id="sd-glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#3b82f6" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#3b82f6" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="sd-accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#5cc8ff"/>
+      <stop offset="1" stop-color="#3b82f6"/>
+    </linearGradient>
+    <linearGradient id="sd-cyl" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#1d3f86"/>
+      <stop offset="0.5" stop-color="#2c5cc5"/>
+      <stop offset="1" stop-color="#16316b"/>
+    </linearGradient>
+    <pattern id="sd-dots" width="32" height="32" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.4" fill="#ffffff" fill-opacity="0.07"/>
+    </pattern>
+    <g id="sd-db">
+      <path d="M-50 0 v70 a50 15 0 0 0 100 0 v-70" fill="url(#sd-cyl)" stroke="#7cc4ff" stroke-opacity="0.35" stroke-width="2"/>
+      <path d="M-50 35 a50 15 0 0 0 100 0" fill="none" stroke="#7cc4ff" stroke-opacity="0.3" stroke-width="2"/>
+      <ellipse rx="50" ry="15" fill="#3a74e0" stroke="currentColor" stroke-width="3"/>
+    </g>
+  </defs>
+
+  <rect width="1200" height="600" fill="url(#sd-bg)"/>
+  <rect width="1200" height="600" fill="url(#sd-dots)"/>
+  <circle cx="600" cy="300" r="330" fill="url(#sd-glow)"/>
+
+  <!-- shared database -->
+  <path d="M200 150 v260 a130 36 0 0 0 260 0 v-260" fill="url(#sd-cyl)" stroke="#7cc4ff" stroke-opacity="0.35" stroke-width="2"/>
+  <ellipse cx="330" cy="150" rx="130" ry="36" fill="#3a74e0" stroke="#9fd6ff" stroke-opacity="0.6" stroke-width="2"/>
+  <g>
+    <circle cx="250" cy="215" r="7" fill="#5cc8ff"/><rect x="268" y="210" width="150" height="10" rx="5" fill="#5cc8ff" fill-opacity="0.5"/>
+    <circle cx="250" cy="247" r="7" fill="#818cf8"/><rect x="268" y="242" width="150" height="10" rx="5" fill="#818cf8" fill-opacity="0.5"/>
+    <circle cx="250" cy="279" r="7" fill="#e8f4ff"/><rect x="268" y="274" width="150" height="10" rx="5" fill="#e8f4ff" fill-opacity="0.4"/>
+    <circle cx="250" cy="311" r="7" fill="#5cc8ff"/><rect x="268" y="306" width="150" height="10" rx="5" fill="#5cc8ff" fill-opacity="0.5"/>
+    <circle cx="250" cy="343" r="7" fill="#818cf8"/><rect x="268" y="338" width="150" height="10" rx="5" fill="#818cf8" fill-opacity="0.5"/>
+    <circle cx="250" cy="375" r="7" fill="#e8f4ff"/><rect x="268" y="370" width="150" height="10" rx="5" fill="#e8f4ff" fill-opacity="0.4"/>
+  </g>
+
+  <!-- balance -->
+  <g stroke="#4aa8ff" stroke-width="4" stroke-linecap="round" fill="none">
+    <path d="M600 200 V420"/>
+    <path d="M535 200 H665"/>
+    <path d="M535 200 L512 262 M535 200 L558 262 M665 200 L642 262 M665 200 L688 262" stroke-opacity="0.6" stroke-width="2.5"/>
+  </g>
+  <path d="M505 262 Q535 292 565 262 Z M635 262 Q665 292 695 262 Z" fill="#0d2a63" stroke="url(#sd-accent)" stroke-width="3" stroke-linejoin="round"/>
+  <rect x="560" y="418" width="80" height="12" rx="6" fill="#4aa8ff"/>
+  <circle cx="600" cy="200" r="11" fill="#e8f4ff" stroke="#5cc8ff" stroke-width="4"/>
+
+  <!-- database per tenant -->
+  <g>
+    <rect x="730" y="150" width="140" height="130" rx="22" fill="#ffffff" fill-opacity="0.035" stroke="#ffffff" stroke-opacity="0.12" stroke-width="2"/>
+    <rect x="890" y="150" width="140" height="130" rx="22" fill="#ffffff" fill-opacity="0.035" stroke="#ffffff" stroke-opacity="0.12" stroke-width="2"/>
+    <rect x="730" y="300" width="140" height="130" rx="22" fill="#ffffff" fill-opacity="0.035" stroke="#ffffff" stroke-opacity="0.12" stroke-width="2"/>
+    <rect x="890" y="300" width="140" height="130" rx="22" fill="#ffffff" fill-opacity="0.035" stroke="#ffffff" stroke-opacity="0.12" stroke-width="2"/>
+    <use href="#sd-db" x="800" y="190" color="#5cc8ff"/>
+    <use href="#sd-db" x="960" y="190" color="#818cf8"/>
+    <use href="#sd-db" x="800" y="340" color="#e8f4ff"/>
+    <use href="#sd-db" x="960" y="340" color="#4aa8ff"/>
+  </g>
+</svg>

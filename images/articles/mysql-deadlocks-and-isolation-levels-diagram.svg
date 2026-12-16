@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="Deadlock cycle: T1 holds a lock on row 7 and waits for row 3, while T2 holds row 3 and waits for row 7">
+  <defs>
+    <linearGradient id="dld-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b2150"/>
+      <stop offset="1" stop-color="#020611"/>
+    </linearGradient>
+    <radialGradient id="dld-glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#3b82f6" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#3b82f6" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="dld-dots" width="32" height="32" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.4" fill="#ffffff" fill-opacity="0.07"/>
+    </pattern>
+    <marker id="dld-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#34d399"/>
+    </marker>
+    <marker id="dld-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#fbbf24"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="600" fill="url(#dld-bg)"/>
+  <rect width="1200" height="600" fill="url(#dld-dots)"/>
+  <circle cx="600" cy="300" r="320" fill="url(#dld-glow)"/>
+
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-weight="700" text-anchor="middle">
+    <!-- transactions -->
+    <rect x="90" y="230" width="200" height="140" rx="20" fill="#0d2a63" stroke="#5cc8ff" stroke-width="4"/>
+    <text x="190" y="315" font-size="44" fill="#5cc8ff">T1</text>
+    <rect x="910" y="230" width="200" height="140" rx="20" fill="#0d2a63" stroke="#818cf8" stroke-width="4"/>
+    <text x="1010" y="315" font-size="44" fill="#818cf8">T2</text>
+
+    <!-- rows -->
+    <rect x="480" y="90" width="240" height="100" rx="16" fill="#ffffff" fill-opacity="0.05" stroke="#4aa8ff" stroke-width="3"/>
+    <text x="600" y="153" font-size="34" fill="#e8f4ff">id = 7</text>
+    <rect x="480" y="410" width="240" height="100" rx="16" fill="#ffffff" fill-opacity="0.05" stroke="#4aa8ff" stroke-width="3"/>
+    <text x="600" y="473" font-size="34" fill="#e8f4ff">id = 3</text>
+
+    <!-- holds (solid green) -->
+    <g fill="none" stroke="#34d399" stroke-width="5" stroke-linecap="round">
+      <path d="M240 225 C 300 150, 380 140, 470 140" marker-end="url(#dld-g)"/>
+      <path d="M960 375 C 900 450, 820 460, 730 460" marker-end="url(#dld-g)"/>
+    </g>
+    <text x="330" y="125" font-size="24" fill="#34d399">X lock</text>
+    <text x="870" y="500" font-size="24" fill="#34d399">X lock</text>
+
+    <!-- waits (dashed amber) -->
+    <g fill="none" stroke="#fbbf24" stroke-width="5" stroke-linecap="round" stroke-dasharray="4 12">
+      <path d="M240 375 C 300 450, 380 460, 470 460" marker-end="url(#dld-a)"/>
+      <path d="M960 225 C 900 150, 820 140, 730 140" marker-end="url(#dld-a)"/>
+    </g>
+    <text x="330" y="500" font-size="24" fill="#fbbf24">wait</text>
+    <text x="870" y="125" font-size="24" fill="#fbbf24">wait</text>
+
+    <!-- cycle -->
+    <g transform="translate(600 300)">
+      <circle r="58" fill="#2a1a05" stroke="#fbbf24" stroke-width="4"/>
+      <text y="12" font-size="30" fill="#fbbf24">1213</text>
+    </g>
+  </g>
+
+  <!-- rollback of T2 -->
+  <g transform="translate(1110 230)">
+    <circle r="22" fill="#2a0f12" stroke="#f87171" stroke-width="4"/>
+    <path d="M-8 -8 L8 8 M8 -8 L-8 8" stroke="#f87171" stroke-width="5" stroke-linecap="round"/>
+  </g>
+</svg>

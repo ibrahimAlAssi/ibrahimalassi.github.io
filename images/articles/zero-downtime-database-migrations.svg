@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="A database table gaining a new column while a live traffic heartbeat line runs on without a break">
+  <defs>
+    <linearGradient id="zd-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b2150"/>
+      <stop offset="1" stop-color="#020611"/>
+    </linearGradient>
+    <radialGradient id="zd-glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#3b82f6" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#3b82f6" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="zd-accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#5cc8ff"/>
+      <stop offset="1" stop-color="#3b82f6"/>
+    </linearGradient>
+    <linearGradient id="zd-beat" x1="100" y1="0" x2="1100" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#4aa8ff" stop-opacity="0.2"/>
+      <stop offset="0.5" stop-color="#5cc8ff"/>
+      <stop offset="1" stop-color="#5cc8ff"/>
+    </linearGradient>
+    <pattern id="zd-dots" width="32" height="32" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.4" fill="#ffffff" fill-opacity="0.07"/>
+    </pattern>
+    <path id="zd-cell" d="M-30 0 H30" stroke="#4aa8ff" stroke-opacity="0.5" stroke-width="6" stroke-linecap="round"/>
+    <g id="zd-row">
+      <use href="#zd-cell" x="455"/><use href="#zd-cell" x="560"/><use href="#zd-cell" x="665"/>
+    </g>
+    <marker id="zd-arr" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#818cf8"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="600" fill="url(#zd-bg)"/>
+  <rect width="1200" height="600" fill="url(#zd-dots)"/>
+  <circle cx="600" cy="290" r="330" fill="url(#zd-glow)"/>
+
+  <g transform="translate(0 18)">
+  <!-- expand -> migrate -> contract -->
+  <g stroke="#818cf8" stroke-width="4" stroke-linecap="round" marker-end="url(#zd-arr)">
+    <path d="M512 110 H560"/>
+    <path d="M642 110 H690"/>
+  </g>
+  <g fill="#0d2a63" stroke-width="4">
+    <circle cx="470" cy="110" r="28" stroke="#5cc8ff"/>
+    <circle cx="600" cy="110" r="28" stroke="#818cf8" stroke-opacity="0.8"/>
+    <circle cx="730" cy="110" r="28" stroke="#818cf8" stroke-opacity="0.8"/>
+  </g>
+  <g fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M456 110 H484 M462 104 L456 110 L462 116 M478 104 L484 110 L478 116" stroke="#e8f4ff"/>
+    <path d="M587 110 H613 M606 103 L613 110 L606 117" stroke="#c7d2fe"/>
+    <path d="M714 110 H724 M718 104 L724 110 L718 116 M746 110 H736 M742 104 L736 110 L742 116" stroke="#c7d2fe"/>
+  </g>
+
+  <!-- table -->
+  <rect x="380" y="160" width="440" height="220" rx="24" fill="#ffffff" fill-opacity="0.035" stroke="#ffffff" stroke-opacity="0.12" stroke-width="2"/>
+  <rect x="400" y="178" width="315" height="184" rx="14" fill="#0d2a63" stroke="#4aa8ff" stroke-opacity="0.55" stroke-width="2"/>
+  <path d="M400 214 V192 a14 14 0 0 1 14 -14 H701 a14 14 0 0 1 14 14 V214 Z" fill="url(#zd-accent)" fill-opacity="0.35"/>
+  <path d="M400 214 H715 M400 251 H715 M400 288 H715 M400 325 H715 M507 178 V362 M612 178 V362" stroke="#4aa8ff" stroke-opacity="0.3" stroke-width="2"/>
+  <g stroke="#9fd6ff" stroke-width="6" stroke-linecap="round"><path d="M430 196 H480 M535 196 H585 M640 196 H690"/></g>
+  <use href="#zd-row" y="232"/><use href="#zd-row" y="269"/><use href="#zd-row" y="306"/><use href="#zd-row" y="343"/>
+
+  <!-- new column being added -->
+  <rect x="722" y="178" width="78" height="184" rx="14" fill="#6366f1" fill-opacity="0.14" stroke="#818cf8" stroke-width="3" stroke-dasharray="8 8"/>
+  <path d="M746 196 H776" stroke="#c7d2fe" stroke-width="6" stroke-linecap="round"/>
+  <g fill="#818cf8"><circle cx="761" cy="232" r="7"/><circle cx="761" cy="269" r="7"/></g>
+  <g fill="none" stroke="#818cf8" stroke-opacity="0.6" stroke-width="2.5"><circle cx="761" cy="306" r="7"/><circle cx="761" cy="343" r="7"/></g>
+  <g transform="translate(800 178)">
+    <circle r="17" fill="#6366f1" stroke="#c7d2fe" stroke-opacity="0.7" stroke-width="3"/>
+    <path d="M-7 0 H7 M0 -7 V7" stroke="#e8f4ff" stroke-width="4" stroke-linecap="round"/>
+  </g>
+
+  <!-- live traffic heartbeat -->
+  <path d="M110 450 H360 L380 450 L398 410 L418 488 L438 430 L452 450 H700 L720 450 L738 410 L758 488 L778 430 L792 450 H1080" fill="none" stroke="#5cc8ff" stroke-opacity="0.18" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M110 450 H360 L380 450 L398 410 L418 488 L438 430 L452 450 H700 L720 450 L738 410 L758 488 L778 430 L792 450 H1080" fill="none" stroke="url(#zd-beat)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="1080" cy="450" r="16" fill="#34d399" fill-opacity="0.2"/>
+  <circle cx="1080" cy="450" r="8" fill="#34d399"/>
+  </g>
+</svg>

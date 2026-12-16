@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="A long-running worker loop spinning fast with a lightning bolt at its center, while small drops of state leak from it">
+  <defs>
+    <linearGradient id="oc-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b2150"/>
+      <stop offset="1" stop-color="#020611"/>
+    </linearGradient>
+    <radialGradient id="oc-glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#3b82f6" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#3b82f6" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="oc-accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#5cc8ff"/>
+      <stop offset="1" stop-color="#3b82f6"/>
+    </linearGradient>
+    <linearGradient id="oc-bolt" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e8f4ff"/>
+      <stop offset="1" stop-color="#5cc8ff"/>
+    </linearGradient>
+    <pattern id="oc-dots" width="32" height="32" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.4" fill="#ffffff" fill-opacity="0.07"/>
+    </pattern>
+    <marker id="oc-arr" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#5cc8ff"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="600" fill="url(#oc-bg)"/>
+  <rect width="1200" height="600" fill="url(#oc-dots)"/>
+  <circle cx="600" cy="290" r="330" fill="url(#oc-glow)"/>
+
+  <!-- incoming request streaks -->
+  <g stroke="#4aa8ff" stroke-linecap="round">
+    <path d="M70 200 H340" stroke-opacity="0.25" stroke-width="4"/>
+    <path d="M120 250 H360" stroke-opacity="0.45" stroke-width="5"/>
+    <path d="M60 300 H380" stroke-opacity="0.7" stroke-width="6"/>
+    <path d="M120 350 H360" stroke-opacity="0.45" stroke-width="5"/>
+    <path d="M70 400 H340" stroke-opacity="0.25" stroke-width="4"/>
+  </g>
+  <g fill="#5cc8ff"><circle cx="300" cy="250" r="6"/><circle cx="340" cy="300" r="7"/><circle cx="300" cy="350" r="6"/></g>
+
+  <!-- worker loop -->
+  <circle cx="600" cy="290" r="170" fill="#0d2a63" fill-opacity="0.55" stroke="#ffffff" stroke-opacity="0.1" stroke-width="2"/>
+  <g fill="none" stroke="url(#oc-accent)" stroke-width="10" stroke-linecap="round">
+    <path d="M600 140 A150 150 0 0 1 750 290" marker-end="url(#oc-arr)"/>
+    <path d="M750 290 A150 150 0 0 1 600 440" marker-end="url(#oc-arr)" stroke-opacity="0.7"/>
+    <path d="M600 440 A150 150 0 0 1 450 290" marker-end="url(#oc-arr)" stroke-opacity="0.5"/>
+    <path d="M450 290 A150 150 0 0 1 600 140" marker-end="url(#oc-arr)" stroke-opacity="0.85"/>
+  </g>
+  <g fill="#9fd6ff" fill-opacity="0.6">
+    <circle cx="706" cy="184" r="6"/><circle cx="706" cy="396" r="6"/><circle cx="494" cy="396" r="6"/><circle cx="494" cy="184" r="6"/>
+  </g>
+
+  <!-- bolt -->
+  <path d="M628 180 L548 306 H600 L572 404 L660 268 H606 Z" fill="url(#oc-bolt)" stroke="#e8f4ff" stroke-opacity="0.6" stroke-width="3" stroke-linejoin="round"/>
+
+  <!-- leaking state drops -->
+  <g fill="#f59e0b">
+    <path d="M760 420 C 760 420, 774 440, 774 450 A14 14 0 0 1 746 450 C 746 440, 760 420, 760 420 Z"/>
+    <path d="M800 470 C 800 470, 810 485, 810 492 A10 10 0 0 1 790 492 C 790 485, 800 470, 800 470 Z" fill-opacity="0.75"/>
+    <path d="M834 510 C 834 510, 841 520, 841 525 A7 7 0 0 1 827 525 C 827 520, 834 510, 834 510 Z" fill-opacity="0.5"/>
+  </g>
+
+  <!-- memory gauge -->
+  <g transform="translate(990 300)">
+    <rect x="-70" y="-150" width="140" height="300" rx="24" fill="#ffffff" fill-opacity="0.035" stroke="#ffffff" stroke-opacity="0.12" stroke-width="2"/>
+    <g fill="#4aa8ff"><rect x="-40" y="60" width="80" height="50" rx="8"/><rect x="-40" y="0" width="80" height="50" rx="8" fill-opacity="0.8"/></g>
+    <rect x="-40" y="-60" width="80" height="50" rx="8" fill="#f59e0b" fill-opacity="0.75"/>
+    <rect x="-40" y="-120" width="80" height="50" rx="8" fill="none" stroke="#f59e0b" stroke-opacity="0.5" stroke-width="2" stroke-dasharray="6 6"/>
+  </g>
+
+  <!-- restart check -->
+  <g transform="translate(990 520)">
+    <circle r="24" fill="#06281f" stroke="#34d399" stroke-width="4"/>
+    <path d="M-10 1 L-3 8 L11 -6" fill="none" stroke="#34d399" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

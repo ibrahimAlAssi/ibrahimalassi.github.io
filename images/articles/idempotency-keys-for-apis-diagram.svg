@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="Idempotency middleware decision flow: new key runs the handler and stores the response; completed replays; processing returns 409; mismatch returns 422">
+  <defs>
+    <linearGradient id="ikd-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b2150"/>
+      <stop offset="1" stop-color="#020611"/>
+    </linearGradient>
+    <pattern id="ikd-dots" width="32" height="32" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.4" fill="#ffffff" fill-opacity="0.06"/>
+    </pattern>
+    <marker id="ikd-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#9fd6ff"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="600" fill="url(#ikd-bg)"/>
+  <rect width="1200" height="600" fill="url(#ikd-dots)"/>
+
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="22" fill="#e8f4ff" text-anchor="middle">
+    <rect x="40" y="255" width="150" height="90" rx="16" fill="#0d2a63" stroke="#5cc8ff" stroke-width="3"/>
+    <text x="115" y="296">POST</text><text x="115" y="326" font-size="15" fill="#9fd6ff">Idempotency-Key</text>
+
+    <!-- key store decision -->
+    <path d="M380 200 L480 300 L380 400 L280 300 Z" fill="#14205a" stroke="#818cf8" stroke-width="3"/>
+    <text x="380" y="296" font-size="20">key</text><text x="380" y="320" font-size="15" fill="#c7d2fe">DB</text>
+
+    <!-- outcomes -->
+    <rect x="600" y="60" width="220" height="80" rx="14" fill="#0d2a63" stroke="#34d399" stroke-width="3"/>
+    <text x="710" y="96" font-size="18" fill="#34d399">new</text><text x="710" y="122" font-size="16">Handler</text>
+
+    <rect x="600" y="190" width="220" height="80" rx="14" fill="#0d2a63" stroke="#5cc8ff" stroke-width="3"/>
+    <text x="710" y="226" font-size="18" fill="#5cc8ff">completed</text><text x="710" y="252" font-size="16">replay</text>
+
+    <rect x="600" y="330" width="220" height="80" rx="14" fill="#2a1a06" stroke="#fbbf24" stroke-width="3"/>
+    <text x="710" y="366" font-size="18" fill="#fbbf24">processing</text><text x="710" y="392" font-size="16">409</text>
+
+    <rect x="600" y="460" width="220" height="80" rx="14" fill="#2a1a06" stroke="#f87171" stroke-width="3"/>
+    <text x="710" y="496" font-size="18" fill="#f87171">mismatch</text><text x="710" y="522" font-size="16">422</text>
+
+    <!-- store response -->
+    <rect x="920" y="60" width="220" height="80" rx="14" fill="#14205a" stroke="#818cf8" stroke-width="3"/>
+    <text x="1030" y="96" font-size="18">store</text><text x="1030" y="122" font-size="16" fill="#c7d2fe">code + body</text>
+
+    <rect x="920" y="190" width="220" height="80" rx="14" fill="#0d2a63" stroke="#4aa8ff" stroke-width="3"/>
+    <text x="1030" y="236" font-size="20">Response</text>
+  </g>
+
+  <g fill="none" stroke-width="4" stroke-linecap="round">
+    <path d="M190 300 H272" stroke="#9fd6ff" marker-end="url(#ikd-a)"/>
+    <path d="M430 250 C 500 140, 540 100, 592 100" stroke="#34d399" marker-end="url(#ikd-a)"/>
+    <path d="M460 280 C 520 240, 550 230, 592 230" stroke="#5cc8ff" marker-end="url(#ikd-a)"/>
+    <path d="M460 320 C 520 360, 550 370, 592 370" stroke="#fbbf24" marker-end="url(#ikd-a)"/>
+    <path d="M430 350 C 500 460, 540 500, 592 500" stroke="#f87171" marker-end="url(#ikd-a)"/>
+    <path d="M820 100 H912" stroke="#818cf8" marker-end="url(#ikd-a)"/>
+    <path d="M1030 140 V182" stroke="#818cf8" marker-end="url(#ikd-a)"/>
+    <path d="M820 230 H912" stroke="#5cc8ff" marker-end="url(#ikd-a)"/>
+  </g>
+</svg>

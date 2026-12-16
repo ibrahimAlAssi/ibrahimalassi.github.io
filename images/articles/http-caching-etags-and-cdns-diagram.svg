@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" role="img" aria-label="Sequence: client sends GET with If-None-Match to the CDN, the CDN revalidates with the origin, the origin answers 304, and the client gets 304 with no body">
+  <defs>
+    <linearGradient id="hcd-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b2150"/>
+      <stop offset="1" stop-color="#020611"/>
+    </linearGradient>
+    <radialGradient id="hcd-glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#3b82f6" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#3b82f6" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="hcd-accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#5cc8ff"/>
+      <stop offset="1" stop-color="#3b82f6"/>
+    </linearGradient>
+    <pattern id="hcd-dots" width="32" height="32" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.4" fill="#ffffff" fill-opacity="0.07"/>
+    </pattern>
+    <marker id="hcd-arr" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#818cf8"/>
+    </marker>
+    <marker id="hcd-arrb" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#5cc8ff"/>
+    </marker>
+    <marker id="hcd-arrg" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#34d399"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="700" fill="url(#hcd-bg)"/>
+  <rect width="1200" height="700" fill="url(#hcd-dots)"/>
+  <circle cx="600" cy="350" r="330" fill="url(#hcd-glow)"/>
+  <rect x="110" y="60" width="180" height="64" rx="16" fill="#0d2a63" stroke="#5cc8ff" stroke-opacity="0.7" stroke-width="3"/>
+  <text x="200" y="100" fill="#e8f4ff" font-family="ui-monospace, Menlo, monospace" font-size="22" font-weight="600" text-anchor="middle">Client</text>
+  <path d="M200 124 V660" stroke="#ffffff" stroke-opacity="0.15" stroke-width="3" stroke-dasharray="6 8"/>
+  <rect x="510" y="60" width="180" height="64" rx="16" fill="#0d2a63" stroke="#5cc8ff" stroke-opacity="0.7" stroke-width="3"/>
+  <text x="600" y="100" fill="#e8f4ff" font-family="ui-monospace, Menlo, monospace" font-size="22" font-weight="600" text-anchor="middle">CDN</text>
+  <path d="M600 124 V660" stroke="#ffffff" stroke-opacity="0.15" stroke-width="3" stroke-dasharray="6 8"/>
+  <rect x="910" y="60" width="180" height="64" rx="16" fill="#0d2a63" stroke="#5cc8ff" stroke-opacity="0.7" stroke-width="3"/>
+  <text x="1000" y="100" fill="#e8f4ff" font-family="ui-monospace, Menlo, monospace" font-size="22" font-weight="600" text-anchor="middle">Origin</text>
+  <path d="M1000 124 V660" stroke="#ffffff" stroke-opacity="0.15" stroke-width="3" stroke-dasharray="6 8"/>
+  <path d="M200 200 H586" stroke="#5cc8ff" stroke-width="4" stroke-linecap="round" marker-end="url(#hcd-arrb)"/>
+  <text x="400" y="186" fill="#5cc8ff" font-family="ui-monospace, Menlo, monospace" font-size="18" font-weight="600" text-anchor="middle">GET  If-None-Match: "a1"</text>
+  <path d="M600 290 H986" stroke="#5cc8ff" stroke-width="4" stroke-linecap="round" marker-end="url(#hcd-arrb)"/>
+  <text x="800" y="276" fill="#5cc8ff" font-family="ui-monospace, Menlo, monospace" font-size="18" font-weight="600" text-anchor="middle">GET  If-None-Match: "a1"</text>
+  <rect x="960" y="320" width="80" height="60" rx="10" fill="#0d2a63" stroke="#818cf8" stroke-width="3"/>
+  <text x="1000" y="357" fill="#c7d2fe" font-family="ui-monospace, Menlo, monospace" font-size="16" font-weight="600" text-anchor="middle">ETag</text>
+  <path d="M1000 430 H614" stroke="#34d399" stroke-width="4" stroke-linecap="round" marker-end="url(#hcd-arrg)"/>
+  <text x="800" y="416" fill="#34d399" font-family="ui-monospace, Menlo, monospace" font-size="18" font-weight="600" text-anchor="middle">304  (no body)</text>
+  <path d="M600 520 H214" stroke="#34d399" stroke-width="4" stroke-linecap="round" marker-end="url(#hcd-arrg)"/>
+  <text x="400" y="506" fill="#34d399" font-family="ui-monospace, Menlo, monospace" font-size="18" font-weight="600" text-anchor="middle">304  (no body)</text>
+  <g transform="translate(200 600)">
+    <circle r="24" fill="#06281f" stroke="#34d399" stroke-width="4"/>
+    <path d="M-11 1 L-3 9 L12 -7" fill="none" stroke="#34d399" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

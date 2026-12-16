@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="Stacked flame graph bars with a magnifying glass focused on one wide hot frame, next to a latency curve with a long tail">
+  <defs>
+    <linearGradient id="pf-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b2150"/>
+      <stop offset="1" stop-color="#020611"/>
+    </linearGradient>
+    <radialGradient id="pf-glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#3b82f6" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#3b82f6" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="pf-hot" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#f59e0b"/>
+      <stop offset="1" stop-color="#fbbf24"/>
+    </linearGradient>
+    <pattern id="pf-dots" width="32" height="32" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.4" fill="#ffffff" fill-opacity="0.07"/>
+    </pattern>
+    <clipPath id="pf-lens">
+      <circle cx="560" cy="230" r="92"/>
+    </clipPath>
+  </defs>
+
+  <rect width="1200" height="600" fill="url(#pf-bg)"/>
+  <rect width="1200" height="600" fill="url(#pf-dots)"/>
+  <circle cx="500" cy="320" r="340" fill="url(#pf-glow)"/>
+
+  <!-- flame graph -->
+  <g stroke="#020611" stroke-width="3">
+    <rect x="120" y="470" width="760" height="44" rx="6" fill="#1e3a8a"/>
+    <rect x="120" y="422" width="520" height="44" rx="6" fill="#1d4ed8"/>
+    <rect x="644" y="422" width="236" height="44" rx="6" fill="#1e40af"/>
+    <rect x="120" y="374" width="160" height="44" rx="6" fill="#2563eb"/>
+    <rect x="284" y="374" width="356" height="44" rx="6" fill="#3b82f6"/>
+    <rect x="644" y="374" width="150" height="44" rx="6" fill="#2563eb"/>
+    <rect x="120" y="326" width="110" height="44" rx="6" fill="#4aa8ff"/>
+    <rect x="284" y="326" width="340" height="44" rx="6" fill="#4aa8ff"/>
+    <rect x="644" y="326" width="90" height="44" rx="6" fill="#5cc8ff"/>
+    <rect x="284" y="278" width="80" height="44" rx="6" fill="#5cc8ff"/>
+    <rect x="368" y="278" width="256" height="44" rx="6" fill="#818cf8"/>
+    <rect x="368" y="230" width="236" height="44" rx="6" fill="url(#pf-hot)"/>
+    <rect x="644" y="278" width="60" height="44" rx="6" fill="#9fd6ff"/>
+    <rect x="120" y="278" width="70" height="44" rx="6" fill="#9fd6ff"/>
+    <rect x="390" y="182" width="40" height="44" rx="6" fill="#9fd6ff"/>
+  </g>
+
+  <!-- lens -->
+  <g clip-path="url(#pf-lens)">
+    <rect x="460" y="130" width="200" height="200" fill="#020611" fill-opacity="0.35"/>
+    <rect x="368" y="214" width="300" height="76" rx="8" fill="url(#pf-hot)" stroke="#fde68a" stroke-width="3"/>
+    <path d="M400 252 H640" stroke="#3a2a06" stroke-opacity="0.5" stroke-width="6" stroke-linecap="round" stroke-dasharray="30 14"/>
+  </g>
+  <circle cx="560" cy="230" r="92" fill="none" stroke="#e8f4ff" stroke-opacity="0.85" stroke-width="8"/>
+  <circle cx="560" cy="230" r="104" fill="none" stroke="#5cc8ff" stroke-opacity="0.35" stroke-width="3"/>
+  <path d="M628 298 L700 370" stroke="#e8f4ff" stroke-opacity="0.85" stroke-width="20" stroke-linecap="round"/>
+
+  <!-- latency distribution -->
+  <g transform="translate(940 140)">
+    <rect x="0" y="0" width="200" height="200" rx="22" fill="#ffffff" fill-opacity="0.035" stroke="#ffffff" stroke-opacity="0.12" stroke-width="2"/>
+    <path d="M20 170 C 40 170, 50 40, 70 40 C 90 40, 100 150, 130 160 C 150 166, 170 165, 182 160" fill="none" stroke="#5cc8ff" stroke-width="4" stroke-linecap="round"/>
+    <path d="M150 166 V60" stroke="#f59e0b" stroke-width="3" stroke-dasharray="6 6"/>
+    <circle cx="150" cy="60" r="7" fill="#f59e0b"/>
+  </g>
+
+  <!-- fixed check -->
+  <g transform="translate(1040 430)">
+    <circle r="30" fill="#06281f" stroke="#34d399" stroke-width="4"/>
+    <path d="M-13 1 L-4 10 L14 -8" fill="none" stroke="#34d399" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="Timeline: PHP-FPM boots for every request; Octane boots once per worker, resets scoped state before each request, and restarts the worker after max requests">
+  <defs>
+    <linearGradient id="ocd-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b2150"/>
+      <stop offset="1" stop-color="#020611"/>
+    </linearGradient>
+    <pattern id="ocd-dots" width="32" height="32" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.4" fill="#ffffff" fill-opacity="0.06"/>
+    </pattern>
+    <g id="ocd-fpm">
+      <rect x="0" y="0" width="120" height="56" rx="10" fill="#3a2a06" stroke="#f59e0b" stroke-width="2"/>
+      <rect x="126" y="0" width="70" height="56" rx="10" fill="#0d2a63" stroke="#5cc8ff" stroke-width="2"/>
+    </g>
+    <g id="ocd-req">
+      <rect x="0" y="12" width="6" height="32" rx="3" fill="#34d399"/>
+      <rect x="12" y="0" width="64" height="56" rx="10" fill="#0d2a63" stroke="#5cc8ff" stroke-width="2"/>
+    </g>
+  </defs>
+
+  <rect width="1200" height="600" fill="url(#ocd-bg)"/>
+  <rect width="1200" height="600" fill="url(#ocd-dots)"/>
+
+  <g font-family="ui-sans-serif, system-ui, sans-serif" font-weight="600">
+    <!-- row labels -->
+    <text x="60" y="150" fill="#e8f4ff" font-size="24">PHP-FPM</text>
+    <text x="60" y="350" fill="#e8f4ff" font-size="24">Octane</text>
+
+    <!-- time axis -->
+    <path d="M220 520 H1150" stroke="#9fd6ff" stroke-opacity="0.4" stroke-width="3"/>
+    <path d="M1140 512 L1156 520 L1140 528" fill="none" stroke="#9fd6ff" stroke-opacity="0.6" stroke-width="3"/>
+
+    <!-- FPM: boot + handle each time -->
+    <use href="#ocd-fpm" x="220" y="115"/>
+    <use href="#ocd-fpm" x="440" y="115"/>
+    <use href="#ocd-fpm" x="660" y="115"/>
+    <use href="#ocd-fpm" x="880" y="115"/>
+    <g font-size="18" fill="#fde68a" text-anchor="middle">
+      <text x="280" y="149">Boot</text><text x="500" y="149">Boot</text><text x="720" y="149">Boot</text><text x="940" y="149">Boot</text>
+    </g>
+    <g font-size="18" fill="#e8f4ff" text-anchor="middle">
+      <text x="381" y="149">Req</text><text x="601" y="149">Req</text><text x="821" y="149">Req</text><text x="1041" y="149">Req</text>
+    </g>
+
+    <!-- Octane: boot once, many requests -->
+    <rect x="220" y="315" width="120" height="56" rx="10" fill="#3a2a06" stroke="#f59e0b" stroke-width="2"/>
+    <text x="280" y="349" font-size="18" fill="#fde68a" text-anchor="middle">Boot</text>
+    <use href="#ocd-req" x="350" y="315"/>
+    <use href="#ocd-req" x="436" y="315"/>
+    <use href="#ocd-req" x="522" y="315"/>
+    <use href="#ocd-req" x="608" y="315"/>
+    <use href="#ocd-req" x="694" y="315"/>
+    <use href="#ocd-req" x="780" y="315"/>
+    <g font-size="18" fill="#e8f4ff" text-anchor="middle">
+      <text x="394" y="349">Req</text><text x="480" y="349">Req</text><text x="566" y="349">Req</text><text x="652" y="349">Req</text><text x="738" y="349">Req</text><text x="824" y="349">Req</text>
+    </g>
+
+    <!-- reset legend -->
+    <rect x="356" y="400" width="6" height="28" rx="3" fill="#34d399"/>
+    <text x="374" y="421" fill="#a7f3d0" font-size="18">Reset scoped</text>
+
+    <!-- memory line under octane -->
+    <path d="M350 470 L436 462 L522 458 L608 455 L694 453 L780 452 L866 451" fill="none" stroke="#4aa8ff" stroke-width="3"/>
+    <path d="M350 470 L436 458 L522 446 L608 434 L694 422 L780 410 L866 398" fill="none" stroke="#f59e0b" stroke-width="3" stroke-dasharray="8 6"/>
+    <text x="880" y="455" fill="#9fd6ff" font-size="16">RAM ok</text>
+    <text x="880" y="402" fill="#fde68a" font-size="16">leak</text>
+
+    <!-- restart -->
+    <path d="M960 290 V490" stroke="#818cf8" stroke-width="3" stroke-dasharray="6 6"/>
+    <text x="960" y="276" fill="#c7d2fe" font-size="18" text-anchor="middle">max-requests</text>
+    <rect x="980" y="315" width="120" height="56" rx="10" fill="#3a2a06" stroke="#f59e0b" stroke-width="2"/>
+    <text x="1040" y="349" font-size="18" fill="#fde68a" text-anchor="middle">Boot</text>
+    <g transform="translate(960 400)">
+      <circle r="20" fill="#1e1b4b" stroke="#818cf8" stroke-width="3"/>
+      <path d="M-8 -4 A9 9 0 1 1 -6 6" fill="none" stroke="#c7d2fe" stroke-width="3" stroke-linecap="round"/>
+      <path d="M-12 -10 L-8 -3 L-1 -6" fill="none" stroke="#c7d2fe" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </g>
+</svg>

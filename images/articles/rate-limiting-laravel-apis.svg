@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="A funnel letting requests through at a steady pace while excess requests bounce back with a 429">
+  <defs>
+    <linearGradient id="rl-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b2150"/>
+      <stop offset="1" stop-color="#020611"/>
+    </linearGradient>
+    <radialGradient id="rl-glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#3b82f6" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#3b82f6" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="rl-accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#5cc8ff"/>
+      <stop offset="1" stop-color="#3b82f6"/>
+    </linearGradient>
+    <linearGradient id="rl-gauge" x1="740" y1="0" x2="860" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#5cc8ff"/>
+      <stop offset="1" stop-color="#6366f1"/>
+    </linearGradient>
+    <pattern id="rl-dots" width="32" height="32" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.4" fill="#ffffff" fill-opacity="0.07"/>
+    </pattern>
+    <rect id="rl-pk" x="-12" y="-12" width="24" height="24" rx="7"/>
+  </defs>
+
+  <rect width="1200" height="600" fill="url(#rl-bg)"/>
+  <rect width="1200" height="600" fill="url(#rl-dots)"/>
+  <circle cx="600" cy="300" r="330" fill="url(#rl-glow)"/>
+
+  <!-- crowded incoming requests -->
+  <g fill="#4aa8ff">
+    <use href="#rl-pk" x="170" y="232" fill-opacity="0.55"/>
+    <use href="#rl-pk" x="205" y="300" fill-opacity="0.6"/>
+    <use href="#rl-pk" x="180" y="370" fill-opacity="0.5"/>
+    <use href="#rl-pk" x="255" y="255"/>
+    <use href="#rl-pk" x="270" y="335" fill-opacity="0.8"/>
+    <use href="#rl-pk" x="240" y="410" fill-opacity="0.7"/>
+    <use href="#rl-pk" x="320" y="215" fill-opacity="0.85"/>
+    <use href="#rl-pk" x="335" y="290"/>
+    <use href="#rl-pk" x="315" y="375"/>
+    <use href="#rl-pk" x="395" y="250"/>
+    <use href="#rl-pk" x="410" y="325"/>
+    <use href="#rl-pk" x="385" y="400" fill-opacity="0.9"/>
+  </g>
+
+  <!-- funnel / gate -->
+  <path d="M455 150 L590 262 H660 V338 H590 L455 450 Z" fill="url(#rl-accent)" fill-opacity="0.14"/>
+  <path d="M455 150 L590 262 H660 M660 338 H590 L455 450" fill="none" stroke="url(#rl-accent)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M600 262 V338" stroke="#9fd6ff" stroke-opacity="0.5" stroke-width="3" stroke-linecap="round"/>
+  <use href="#rl-pk" x="530" y="300" fill="#5cc8ff"/>
+
+  <!-- excess packets bounced -->
+  <g fill="none" stroke="#f87171" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 12">
+    <path d="M462 160 C 440 120, 400 112, 360 130"/>
+    <path d="M462 440 C 440 480, 400 488, 360 470"/>
+  </g>
+  <g fill="#f87171">
+    <use href="#rl-pk" x="335" y="140"/>
+    <use href="#rl-pk" x="335" y="462"/>
+  </g>
+  <g transform="translate(470 98)">
+    <rect x="-46" y="-22" width="92" height="44" rx="14" fill="#2a0b14" stroke="#f87171" stroke-width="3"/>
+    <g fill="none" stroke="#f87171" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" transform="translate(-31 -11)">
+      <path d="M10 0 L0 13 H15 M11 6 V22"/>
+      <path d="M22 5 Q22 0 29 0 Q36 0 36 6 Q36 11 22 22 H37"/>
+      <path d="M58 7 a7 7 0 1 1 -14 0 a7 7 0 1 1 14 0 V15 Q58 22 50 22"/>
+    </g>
+  </g>
+
+  <!-- steady outgoing stream -->
+  <path d="M660 300 H990" stroke="#4aa8ff" stroke-opacity="0.35" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 10"/>
+  <g fill="#5cc8ff">
+    <use href="#rl-pk" x="715" y="300"/>
+    <use href="#rl-pk" x="785" y="300"/>
+    <use href="#rl-pk" x="855" y="300"/>
+    <use href="#rl-pk" x="925" y="300"/>
+  </g>
+
+  <!-- api server -->
+  <g>
+    <rect x="990" y="225" width="110" height="150" rx="22" fill="#ffffff" fill-opacity="0.035" stroke="#ffffff" stroke-opacity="0.12" stroke-width="2"/>
+    <g fill="#0d2a63" stroke="#4aa8ff" stroke-opacity="0.6" stroke-width="2">
+      <rect x="1010" y="248" width="70" height="28" rx="8"/>
+      <rect x="1010" y="286" width="70" height="28" rx="8"/>
+      <rect x="1010" y="324" width="70" height="28" rx="8"/>
+    </g>
+    <g fill="#5cc8ff"><circle cx="1024" cy="262" r="4"/><circle cx="1024" cy="300" r="4"/><circle cx="1024" cy="338" r="4"/></g>
+  </g>
+
+  <!-- rate gauge -->
+  <g>
+    <path d="M740 460 A60 60 0 0 1 860 460" fill="none" stroke="#ffffff" stroke-opacity="0.1" stroke-width="14" stroke-linecap="round"/>
+    <path d="M740 460 A60 60 0 0 1 836 412" fill="none" stroke="url(#rl-gauge)" stroke-width="14" stroke-linecap="round"/>
+    <path d="M800 460 L838 428" stroke="#e8f4ff" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="800" cy="460" r="9" fill="#0d2a63" stroke="#9fd6ff" stroke-width="3"/>
+  </g>
+</svg>

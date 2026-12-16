@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="Several identical request arrows converge on a key-shaped gate, and only one passes through to a single completed payment card">
+  <defs>
+    <linearGradient id="ik-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b2150"/>
+      <stop offset="1" stop-color="#020611"/>
+    </linearGradient>
+    <radialGradient id="ik-glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#3b82f6" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#3b82f6" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ik-accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#5cc8ff"/>
+      <stop offset="1" stop-color="#3b82f6"/>
+    </linearGradient>
+    <pattern id="ik-dots" width="32" height="32" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.4" fill="#ffffff" fill-opacity="0.07"/>
+    </pattern>
+    <g id="ik-req">
+      <rect x="-50" y="-22" width="100" height="44" rx="12" fill="#0d2a63" stroke="#4aa8ff" stroke-opacity="0.8" stroke-width="3"/>
+      <rect x="-34" y="-6" width="44" height="12" rx="4" fill="#4aa8ff" fill-opacity="0.7"/>
+      <circle cx="26" cy="0" r="6" fill="#818cf8"/>
+    </g>
+  </defs>
+
+  <rect width="1200" height="600" fill="url(#ik-bg)"/>
+  <rect width="1200" height="600" fill="url(#ik-dots)"/>
+  <circle cx="600" cy="300" r="320" fill="url(#ik-glow)"/>
+
+  <!-- incoming requests -->
+  <use href="#ik-req" x="170" y="160"/>
+  <use href="#ik-req" x="140" y="300"/>
+  <use href="#ik-req" x="170" y="440"/>
+  <g fill="none" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 12">
+    <path d="M225 160 C 330 160, 400 250, 470 285" stroke="#4aa8ff"/>
+    <path d="M195 300 H470" stroke="#5cc8ff"/>
+    <path d="M225 440 C 330 440, 400 350, 470 315" stroke="#4aa8ff"/>
+  </g>
+
+  <!-- key gate -->
+  <g transform="translate(600 300)">
+    <circle r="120" fill="#0d2a63" stroke="url(#ik-accent)" stroke-width="6"/>
+    <circle cx="-30" cy="0" r="38" fill="none" stroke="#9fd6ff" stroke-width="12"/>
+    <path d="M8 0 H78 M50 0 V26 M70 0 V20" fill="none" stroke="#9fd6ff" stroke-width="12" stroke-linecap="round"/>
+  </g>
+
+  <!-- duplicates bounced -->
+  <g fill="none" stroke="#fbbf24" stroke-opacity="0.75" stroke-width="4" stroke-linecap="round">
+    <path d="M500 220 C 470 170, 420 150, 380 120"/>
+    <path d="M500 380 C 470 430, 420 450, 380 480"/>
+  </g>
+  <g fill="#fbbf24"><circle cx="380" cy="120" r="7"/><circle cx="380" cy="480" r="7"/></g>
+
+  <!-- single pass through -->
+  <path d="M720 300 H860" stroke="#5cc8ff" stroke-width="6" stroke-linecap="round"/>
+
+  <!-- payment card -->
+  <g transform="translate(980 300)">
+    <rect x="-120" y="-80" width="240" height="160" rx="20" fill="#14205a" stroke="#818cf8" stroke-width="5"/>
+    <rect x="-120" y="-44" width="240" height="26" fill="#818cf8" fill-opacity="0.45"/>
+    <rect x="-92" y="12" width="44" height="32" rx="6" fill="#fbbf24" fill-opacity="0.8"/>
+    <g fill="#c7d2fe" fill-opacity="0.7"><rect x="-30" y="20" width="110" height="10" rx="4"/><rect x="-30" y="40" width="70" height="10" rx="4"/></g>
+  </g>
+
+  <!-- done -->
+  <g transform="translate(1100 190)">
+    <circle r="26" fill="#06281f" stroke="#34d399" stroke-width="4"/>
+    <path d="M-11 1 L-3 9 L12 -7" fill="none" stroke="#34d399" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <!-- replay loop -->
+  <path d="M900 420 A50 50 0 1 0 1060 420" fill="none" stroke="#818cf8" stroke-width="4" stroke-linecap="round" stroke-dasharray="3 10"/>
+</svg>

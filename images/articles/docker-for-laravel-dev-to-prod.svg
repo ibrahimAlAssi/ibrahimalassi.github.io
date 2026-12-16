@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="Stacked containers for app, web server and worker on a ship platform">
+  <defs>
+    <linearGradient id="dk-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b2150"/>
+      <stop offset="1" stop-color="#020611"/>
+    </linearGradient>
+    <radialGradient id="dk-glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#3b82f6" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#3b82f6" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="dk-accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#5cc8ff"/>
+      <stop offset="1" stop-color="#3b82f6"/>
+    </linearGradient>
+    <linearGradient id="dk-box" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2c5cc5"/>
+      <stop offset="1" stop-color="#16316b"/>
+    </linearGradient>
+    <pattern id="dk-dots" width="32" height="32" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.4" fill="#ffffff" fill-opacity="0.07"/>
+    </pattern>
+    <g id="dk-ctr">
+      <rect width="190" height="100" rx="14" fill="url(#dk-box)" stroke="#9fd6ff" stroke-opacity="0.45" stroke-width="2"/>
+      <path d="M24 16 V84 M44 16 V84 M146 16 V84 M166 16 V84" stroke="#9fd6ff" stroke-opacity="0.25" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="95" cy="50" r="32" fill="#0d2a63" stroke="#ffffff" stroke-opacity="0.15" stroke-width="2"/>
+    </g>
+    <g id="dk-plain">
+      <rect width="190" height="100" rx="14" fill="#16316b" stroke="#9fd6ff" stroke-opacity="0.3" stroke-width="2"/>
+      <path d="M30 18 V82 M60 18 V82 M90 18 V82 M120 18 V82 M150 18 V82" stroke="#9fd6ff" stroke-opacity="0.18" stroke-width="5" stroke-linecap="round"/>
+    </g>
+    <rect id="dk-tooth" x="-5" y="-21" width="10" height="10" rx="2"/>
+  </defs>
+
+  <rect width="1200" height="600" fill="url(#dk-bg)"/>
+  <rect width="1200" height="600" fill="url(#dk-dots)"/>
+  <circle cx="600" cy="300" r="340" fill="url(#dk-glow)"/>
+
+  <g transform="translate(0 -28)">
+  <!-- top row -->
+  <use href="#dk-plain" x="400" y="186"/>
+  <use href="#dk-plain" x="610" y="186"/>
+
+  <!-- bottom row: app, web, worker -->
+  <use href="#dk-ctr" x="295" y="296"/>
+  <use href="#dk-ctr" x="505" y="296"/>
+  <use href="#dk-ctr" x="715" y="296"/>
+
+  <g fill="none" stroke="#e8f4ff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- app { } -->
+    <path d="M384 332 C376 332 375 336 375 342 C375 346 373 346 369 346 C373 346 375 346 375 350 C375 356 376 360 384 360 M406 332 C414 332 415 336 415 342 C415 346 417 346 421 346 C417 346 415 346 415 350 C415 356 414 360 406 360"/>
+    <!-- web: globe -->
+    <circle cx="600" cy="346" r="17"/>
+    <ellipse cx="600" cy="346" rx="7" ry="17"/>
+    <path d="M583 346 H617"/>
+  </g>
+  <!-- worker: gear -->
+  <g transform="translate(810 346)" fill="#e8f4ff">
+    <use href="#dk-tooth"/><use href="#dk-tooth" transform="rotate(45)"/><use href="#dk-tooth" transform="rotate(90)"/><use href="#dk-tooth" transform="rotate(135)"/>
+    <use href="#dk-tooth" transform="rotate(180)"/><use href="#dk-tooth" transform="rotate(225)"/><use href="#dk-tooth" transform="rotate(270)"/><use href="#dk-tooth" transform="rotate(315)"/>
+    <circle r="14"/>
+    <circle r="6" fill="#0d2a63"/>
+  </g>
+
+  <!-- ship platform -->
+  <path d="M240 404 H960 L914 470 Q908 478 898 478 H302 Q292 478 286 470 Z" fill="#0d2a63" stroke="url(#dk-accent)" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M290 430 H910" stroke="#4aa8ff" stroke-opacity="0.5" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 14"/>
+  <path d="M250 506 q25 -12 50 0 t50 0 t50 0 M800 506 q25 -12 50 0 t50 0 t50 0" fill="none" stroke="#4aa8ff" stroke-opacity="0.45" stroke-width="3" stroke-linecap="round"/>
+  </g>
+</svg>

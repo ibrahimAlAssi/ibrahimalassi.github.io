@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="A load balancer spreading rising traffic across three identical servers that share a cache and a database">
+  <defs>
+    <linearGradient id="hl-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b2150"/>
+      <stop offset="1" stop-color="#020611"/>
+    </linearGradient>
+    <radialGradient id="hl-glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#3b82f6" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#3b82f6" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="hl-accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#5cc8ff"/>
+      <stop offset="1" stop-color="#3b82f6"/>
+    </linearGradient>
+    <linearGradient id="hl-cyl" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#1d3f86"/>
+      <stop offset="0.5" stop-color="#2c5cc5"/>
+      <stop offset="1" stop-color="#16316b"/>
+    </linearGradient>
+    <pattern id="hl-dots" width="32" height="32" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.4" fill="#ffffff" fill-opacity="0.07"/>
+    </pattern>
+    <g id="hl-srv">
+      <rect x="-75" y="-50" width="150" height="100" rx="16" fill="#16316b" stroke="#4aa8ff" stroke-opacity="0.7" stroke-width="2.5"/>
+      <rect x="-55" y="-31" width="110" height="24" rx="7" fill="#0d2a63" stroke="#9fd6ff" stroke-opacity="0.3" stroke-width="2"/>
+      <rect x="-55" y="7" width="110" height="24" rx="7" fill="#0d2a63" stroke="#9fd6ff" stroke-opacity="0.3" stroke-width="2"/>
+      <circle cx="-38" cy="-19" r="5" fill="#5cc8ff"/>
+      <circle cx="-38" cy="19" r="5" fill="#5cc8ff"/>
+      <rect x="-22" y="-22" width="50" height="6" rx="3" fill="#9fd6ff" fill-opacity="0.35"/>
+      <rect x="-22" y="16" width="50" height="6" rx="3" fill="#9fd6ff" fill-opacity="0.35"/>
+    </g>
+    <path id="hl-up" d="M0 0 V-46 M-14 -32 L0 -46 L14 -32" fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  </defs>
+
+  <rect width="1200" height="600" fill="url(#hl-bg)"/>
+  <rect width="1200" height="600" fill="url(#hl-dots)"/>
+  <circle cx="600" cy="300" r="330" fill="url(#hl-glow)"/>
+
+  <!-- rising traffic -->
+  <g stroke="#5cc8ff">
+    <use href="#hl-up" x="330" y="200" stroke-opacity="0.45"/>
+    <use href="#hl-up" x="375" y="180" stroke-opacity="0.7"/>
+    <use href="#hl-up" x="420" y="160"/>
+    <use href="#hl-up" x="780" y="160"/>
+    <use href="#hl-up" x="825" y="180" stroke-opacity="0.7"/>
+    <use href="#hl-up" x="870" y="200" stroke-opacity="0.45"/>
+  </g>
+
+  <!-- fan out -->
+  <g fill="none" stroke="#4aa8ff" stroke-width="3.5" stroke-linecap="round">
+    <path d="M582 180 C520 215 400 205 380 248"/>
+    <path d="M600 192 V248"/>
+    <path d="M618 180 C680 215 800 205 820 248"/>
+  </g>
+
+  <!-- shared state links -->
+  <g fill="none" stroke="#818cf8" stroke-opacity="0.8" stroke-width="3" stroke-linecap="round">
+    <path d="M380 352 V378 M600 352 V378 M820 352 V378 M470 378 V396 M730 378 V398" stroke-dasharray="2 8"/>
+    <path d="M380 378 H820"/>
+  </g>
+  <g fill="#818cf8"><circle cx="380" cy="378" r="5"/><circle cx="600" cy="378" r="5"/><circle cx="820" cy="378" r="5"/></g>
+
+  <!-- servers -->
+  <use href="#hl-srv" x="380" y="300"/>
+  <use href="#hl-srv" x="600" y="300"/>
+  <use href="#hl-srv" x="820" y="300"/>
+
+  <!-- load balancer -->
+  <circle cx="600" cy="150" r="42" fill="#0d2a63" stroke="url(#hl-accent)" stroke-width="5"/>
+  <path d="M600 136 L578 164 M600 136 V168 M600 136 L622 164" fill="none" stroke="#e8f4ff" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="600" cy="134" r="8" fill="#e8f4ff"/>
+  <g fill="#5cc8ff"><circle cx="576" cy="167" r="6"/><circle cx="600" cy="171" r="6"/><circle cx="624" cy="167" r="6"/></g>
+
+  <!-- cache cube -->
+  <g stroke="#e8f4ff" stroke-opacity="0.5" stroke-width="2" stroke-linejoin="round">
+    <path d="M470 398 L510 418 L470 438 L430 418 Z" fill="#a5b4fc"/>
+    <path d="M430 418 L470 438 V486 L430 466 Z" fill="#6366f1"/>
+    <path d="M510 418 L470 438 V486 L510 466 Z" fill="#4338ca"/>
+  </g>
+
+  <!-- database -->
+  <path d="M675 418 v55 a55 17 0 0 0 110 0 v-55" fill="url(#hl-cyl)" stroke="#7cc4ff" stroke-opacity="0.35" stroke-width="2"/>
+  <path d="M675 446 a55 17 0 0 0 110 0" fill="none" stroke="#7cc4ff" stroke-opacity="0.3" stroke-width="2"/>
+  <ellipse cx="730" cy="418" rx="55" ry="17" fill="#3a74e0" stroke="#9fd6ff" stroke-opacity="0.6" stroke-width="2"/>
+</svg>

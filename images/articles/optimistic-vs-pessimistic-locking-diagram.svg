@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="Timeline: clients A and B both read version 3; A writes with If-Match 3 and gets 200 with version 4; B writes with If-Match 3 and gets 412">
+  <defs>
+    <linearGradient id="old-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b2150"/>
+      <stop offset="1" stop-color="#020611"/>
+    </linearGradient>
+    <radialGradient id="old-glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#3b82f6" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#3b82f6" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="old-dots" width="32" height="32" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.4" fill="#ffffff" fill-opacity="0.07"/>
+    </pattern>
+    <marker id="old-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#5cc8ff"/></marker>
+    <marker id="old-v" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#818cf8"/></marker>
+    <marker id="old-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#34d399"/></marker>
+    <marker id="old-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#fbbf24"/></marker>
+  </defs>
+
+  <rect width="1200" height="600" fill="url(#old-bg)"/>
+  <rect width="1200" height="600" fill="url(#old-dots)"/>
+  <circle cx="600" cy="300" r="320" fill="url(#old-glow)"/>
+
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-weight="700" text-anchor="middle">
+    <!-- lanes -->
+    <text x="110" y="128" font-size="30" fill="#5cc8ff">A</text>
+    <text x="110" y="308" font-size="30" fill="#e8f4ff">API</text>
+    <text x="110" y="488" font-size="30" fill="#818cf8">B</text>
+    <g stroke-width="3" stroke-linecap="round">
+      <path d="M160 118 H1120" stroke="#5cc8ff" stroke-opacity="0.35"/>
+      <path d="M160 298 H1120" stroke="#4aa8ff" stroke-opacity="0.6" stroke-width="6"/>
+      <path d="M160 478 H1120" stroke="#818cf8" stroke-opacity="0.35"/>
+    </g>
+
+    <!-- version state on API lane -->
+    <rect x="190" y="272" width="300" height="52" rx="14" fill="#0d2a63" stroke="#4aa8ff" stroke-width="3"/>
+    <text x="340" y="307" font-size="24" fill="#e8f4ff">version 3</text>
+    <rect x="720" y="272" width="380" height="52" rx="14" fill="#06281f" stroke="#34d399" stroke-width="3"/>
+    <text x="910" y="307" font-size="24" fill="#34d399">version 4</text>
+
+    <!-- reads -->
+    <path d="M250 270 L250 130" stroke="#5cc8ff" stroke-width="4" stroke-dasharray="4 8" marker-end="url(#old-b)"/>
+    <text x="250" y="95" font-size="20" fill="#5cc8ff">ETag 3</text>
+    <path d="M330 326 L330 466" stroke="#818cf8" stroke-width="4" stroke-dasharray="4 8" marker-end="url(#old-v)"/>
+    <text x="330" y="530" font-size="20" fill="#818cf8">ETag 3</text>
+
+    <!-- A writes -->
+    <path d="M560 128 L640 262" stroke="#5cc8ff" stroke-width="5" stroke-linecap="round" marker-end="url(#old-b)"/>
+    <text x="560" y="95" font-size="20" fill="#5cc8ff">PUT If-Match: 3</text>
+    <path d="M700 270 L770 132" stroke="#34d399" stroke-width="5" stroke-linecap="round" marker-end="url(#old-g)"/>
+    <text x="820" y="95" font-size="22" fill="#34d399">200 · ETag 4</text>
+
+    <!-- B writes late -->
+    <path d="M850 468 L900 334" stroke="#818cf8" stroke-width="5" stroke-linecap="round" marker-end="url(#old-v)"/>
+    <text x="790" y="530" font-size="20" fill="#818cf8">PUT If-Match: 3</text>
+    <path d="M960 334 L1010 466" stroke="#fbbf24" stroke-width="5" stroke-linecap="round" marker-end="url(#old-a)"/>
+    <text x="1040" y="530" font-size="22" fill="#fbbf24">412</text>
+  </g>
+</svg>

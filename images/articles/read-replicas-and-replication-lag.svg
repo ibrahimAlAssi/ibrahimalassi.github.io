@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="A primary database streaming changes to three replicas, with a clock showing replication delay">
+  <defs>
+    <linearGradient id="rr-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b2150"/>
+      <stop offset="1" stop-color="#020611"/>
+    </linearGradient>
+    <radialGradient id="rr-glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#3b82f6" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#3b82f6" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="rr-accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#5cc8ff"/>
+      <stop offset="1" stop-color="#3b82f6"/>
+    </linearGradient>
+    <pattern id="rr-dots" width="32" height="32" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.4" fill="#ffffff" fill-opacity="0.07"/>
+    </pattern>
+    <g id="rr-db">
+      <path d="M-70 -60 V60 A70 22 0 0 0 70 60 V-60" fill="#0d2a63" stroke="#4aa8ff" stroke-opacity="0.7" stroke-width="3"/>
+      <ellipse cx="0" cy="-60" rx="70" ry="22" fill="#12357a" stroke="#4aa8ff" stroke-opacity="0.7" stroke-width="3"/>
+      <path d="M-70 -15 A70 22 0 0 0 70 -15 M-70 25 A70 22 0 0 0 70 25" fill="none" stroke="#4aa8ff" stroke-opacity="0.4" stroke-width="3"/>
+    </g>
+  </defs>
+
+  <rect width="1200" height="600" fill="url(#rr-bg)"/>
+  <rect width="1200" height="600" fill="url(#rr-dots)"/>
+  <circle cx="520" cy="300" r="330" fill="url(#rr-glow)"/>
+
+  <!-- primary -->
+  <g transform="translate(270 300) scale(1.35)">
+    <use href="#rr-db"/>
+  </g>
+  <ellipse cx="270" cy="219" rx="94" ry="30" fill="none" stroke="url(#rr-accent)" stroke-width="5"/>
+  <g transform="translate(270 300)"><circle r="16" fill="#5cc8ff"/></g>
+
+  <!-- streams -->
+  <g fill="none" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 12">
+    <path d="M370 280 C 520 180, 620 140, 800 140" stroke="#5cc8ff"/>
+    <path d="M370 300 C 520 300, 620 300, 800 300" stroke="#4aa8ff"/>
+    <path d="M370 320 C 520 420, 620 460, 800 460" stroke="#818cf8"/>
+  </g>
+  <g fill="#9fd6ff">
+    <circle cx="560" cy="171" r="7"/><circle cx="620" cy="300" r="7"/><circle cx="520" cy="410" r="7"/>
+  </g>
+
+  <!-- replicas -->
+  <g transform="translate(880 140) scale(0.75)"><use href="#rr-db"/></g>
+  <g transform="translate(880 300) scale(0.75)"><use href="#rr-db"/></g>
+  <g transform="translate(880 460) scale(0.75)"><use href="#rr-db"/></g>
+
+  <!-- status dots -->
+  <g transform="translate(965 115)"><circle r="12" fill="#06281f" stroke="#34d399" stroke-width="3"/><circle r="5" fill="#34d399"/></g>
+  <g transform="translate(965 275)"><circle r="12" fill="#06281f" stroke="#34d399" stroke-width="3"/><circle r="5" fill="#34d399"/></g>
+  <g transform="translate(965 435)"><circle r="12" fill="#2a1a05" stroke="#fbbf24" stroke-width="3"/><circle r="5" fill="#fbbf24"/></g>
+
+  <!-- lag clock -->
+  <g transform="translate(1080 460)">
+    <circle r="44" fill="#0d2a63" stroke="#fbbf24" stroke-width="4"/>
+    <path d="M0 0 V-28 M0 0 L20 12" stroke="#fbbf24" stroke-width="5" stroke-linecap="round"/>
+    <circle r="5" fill="#fbbf24"/>
+  </g>
+</svg>

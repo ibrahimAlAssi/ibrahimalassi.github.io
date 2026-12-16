@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="A chain of service nodes linked by a forward path, with a returning compensation path beneath and a central conductor node">
+  <defs>
+    <linearGradient id="sg-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b2150"/>
+      <stop offset="1" stop-color="#020611"/>
+    </linearGradient>
+    <radialGradient id="sg-glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#3b82f6" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#3b82f6" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="sg-accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#5cc8ff"/>
+      <stop offset="1" stop-color="#3b82f6"/>
+    </linearGradient>
+    <linearGradient id="sg-fwd" x1="150" y1="0" x2="1050" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#5cc8ff"/>
+      <stop offset="1" stop-color="#4aa8ff"/>
+    </linearGradient>
+    <pattern id="sg-dots" width="32" height="32" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.4" fill="#ffffff" fill-opacity="0.07"/>
+    </pattern>
+    <marker id="sg-arr" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#818cf8"/>
+    </marker>
+    <g id="sg-step">
+      <circle r="52" fill="#0d2a63" stroke="url(#sg-accent)" stroke-width="5"/>
+      <circle r="30" fill="none" stroke="#4aa8ff" stroke-opacity="0.45" stroke-width="3"/>
+    </g>
+  </defs>
+
+  <rect width="1200" height="600" fill="url(#sg-bg)"/>
+  <rect width="1200" height="600" fill="url(#sg-dots)"/>
+  <circle cx="600" cy="300" r="340" fill="url(#sg-glow)"/>
+
+  <!-- conductor -->
+  <g transform="translate(600 120)">
+    <rect x="-80" y="-46" width="160" height="92" rx="22" fill="#14205a" stroke="#818cf8" stroke-width="4"/>
+    <g fill="#c7d2fe"><circle cx="-40" cy="0" r="9"/><circle cx="0" cy="0" r="9"/><circle cx="40" cy="0" r="9" fill-opacity="0.4"/></g>
+  </g>
+  <g stroke="#818cf8" stroke-opacity="0.4" stroke-width="3" stroke-dasharray="2 10" fill="none" stroke-linecap="round">
+    <path d="M530 166 L210 250"/><path d="M570 166 L460 250"/><path d="M630 166 L740 250"/><path d="M670 166 L990 250"/>
+  </g>
+
+  <!-- forward path -->
+  <path d="M200 300 H1000" stroke="url(#sg-fwd)" stroke-width="6" stroke-linecap="round"/>
+
+  <use href="#sg-step" x="200" y="300"/>
+  <use href="#sg-step" x="460" y="300"/>
+  <use href="#sg-step" x="740" y="300"/>
+  <use href="#sg-step" x="1000" y="300"/>
+
+  <!-- step states -->
+  <g transform="translate(200 300)"><path d="M-12 1 L-3 10 L14 -8" fill="none" stroke="#34d399" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <g transform="translate(460 300)"><path d="M-12 1 L-3 10 L14 -8" fill="none" stroke="#34d399" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <g transform="translate(740 300)"><path d="M-11 -11 L11 11 M11 -11 L-11 11" stroke="#fbbf24" stroke-width="6" stroke-linecap="round"/></g>
+  <g transform="translate(1000 300)"><circle r="10" fill="#4aa8ff" fill-opacity="0.35"/></g>
+
+  <!-- compensation path -->
+  <path d="M720 380 C 700 470, 520 480, 470 400" fill="none" stroke="#818cf8" stroke-width="5" stroke-linecap="round" stroke-dasharray="3 12" marker-end="url(#sg-arr)"/>
+  <path d="M440 380 C 420 470, 260 480, 212 400" fill="none" stroke="#818cf8" stroke-width="5" stroke-linecap="round" stroke-dasharray="3 12" marker-end="url(#sg-arr)"/>
+
+  <!-- undo badges -->
+  <g fill="none" stroke="#c7d2fe" stroke-width="4" stroke-linecap="round">
+    <g transform="translate(330 480)"><circle r="26" fill="#14205a" stroke="#818cf8"/><path d="M-10 4 A12 12 0 1 0 -2 -10 M-2 -10 L-12 -12 M-2 -10 L-4 0"/></g>
+    <g transform="translate(600 480)"><circle r="26" fill="#14205a" stroke="#818cf8"/><path d="M-10 4 A12 12 0 1 0 -2 -10 M-2 -10 L-12 -12 M-2 -10 L-4 0"/></g>
+  </g>
+
+  <!-- clock for timeout -->
+  <g transform="translate(1000 470)" fill="none" stroke="#fbbf24" stroke-width="4" stroke-linecap="round">
+    <circle r="30" fill="#2a1a06"/>
+    <path d="M0 -16 V0 L12 8"/>
+  </g>
+</svg>

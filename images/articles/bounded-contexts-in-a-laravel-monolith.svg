@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="Separate context regions inside one large container, linked only through small gateways, with one blocked direct link">
+  <defs>
+    <linearGradient id="bc-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b2150"/>
+      <stop offset="1" stop-color="#020611"/>
+    </linearGradient>
+    <radialGradient id="bc-glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#3b82f6" stop-opacity="0.4"/>
+      <stop offset="1" stop-color="#3b82f6" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bc-accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#5cc8ff"/>
+      <stop offset="1" stop-color="#3b82f6"/>
+    </linearGradient>
+    <pattern id="bc-dots" width="32" height="32" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.4" fill="#ffffff" fill-opacity="0.07"/>
+    </pattern>
+    <g id="bc-nodes">
+      <circle cx="-40" cy="-30" r="14" fill="#4aa8ff"/>
+      <circle cx="36" cy="-38" r="11" fill="#5cc8ff"/>
+      <circle cx="10" cy="30" r="16" fill="#3b82f6"/>
+      <circle cx="-50" cy="40" r="9" fill="#9fd6ff"/>
+      <path d="M-40 -30 L36 -38 L10 30 Z M-40 -30 L-50 40 L10 30" fill="none" stroke="#9fd6ff" stroke-opacity="0.45" stroke-width="3"/>
+    </g>
+    <g id="bc-gate">
+      <path d="M0 -20 L17 -10 L17 10 L0 20 L-17 10 L-17 -10 Z" fill="#1e1b4b" stroke="#818cf8" stroke-width="3"/>
+      <circle r="5" fill="#c7d2fe"/>
+    </g>
+  </defs>
+
+  <rect width="1200" height="600" fill="url(#bc-bg)"/>
+  <rect width="1200" height="600" fill="url(#bc-dots)"/>
+  <circle cx="600" cy="300" r="340" fill="url(#bc-glow)"/>
+
+  <!-- monolith container -->
+  <rect x="120" y="60" width="960" height="480" rx="40" fill="#ffffff" fill-opacity="0.02" stroke="#ffffff" stroke-opacity="0.12" stroke-width="2" stroke-dasharray="4 10"/>
+
+  <!-- contexts -->
+  <g fill="#0d2a63" fill-opacity="0.7" stroke-width="3">
+    <rect x="180" y="110" width="320" height="170" rx="30" stroke="#4aa8ff" stroke-opacity="0.7"/>
+    <rect x="700" y="110" width="320" height="170" rx="30" stroke="#5cc8ff" stroke-opacity="0.7"/>
+    <rect x="180" y="320" width="320" height="170" rx="30" stroke="#818cf8" stroke-opacity="0.7"/>
+    <rect x="700" y="320" width="320" height="170" rx="30" stroke="#34d399" stroke-opacity="0.7"/>
+  </g>
+  <use href="#bc-nodes" x="320" y="195"/>
+  <use href="#bc-nodes" x="860" y="195"/>
+  <use href="#bc-nodes" x="320" y="405"/>
+  <use href="#bc-nodes" x="860" y="405"/>
+
+  <!-- allowed links through gateways -->
+  <g fill="none" stroke="url(#bc-accent)" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 12">
+    <path d="M500 195 H700"/>
+    <path d="M860 280 V320"/>
+    <path d="M500 405 H700"/>
+  </g>
+  <use href="#bc-gate" x="520" y="195"/>
+  <use href="#bc-gate" x="680" y="195"/>
+  <use href="#bc-gate" x="860" y="300"/>
+  <use href="#bc-gate" x="680" y="405"/>
+
+  <!-- event pulse -->
+  <circle cx="600" cy="195" r="9" fill="#e8f4ff"/>
+  <circle cx="600" cy="195" r="20" fill="none" stroke="#5cc8ff" stroke-opacity="0.5" stroke-width="2"/>
+
+  <!-- blocked direct link -->
+  <path d="M440 290 L760 330" stroke="#f59e0b" stroke-opacity="0.75" stroke-width="4" stroke-dasharray="10 10" stroke-linecap="round"/>
+  <g transform="translate(600 310)">
+    <circle r="24" fill="#3a1a06" stroke="#f59e0b" stroke-width="4"/>
+    <path d="M-9 -9 L9 9 M9 -9 L-9 9" stroke="#f59e0b" stroke-width="5" stroke-linecap="round"/>
+  </g>
+
+  <!-- shield on an edge -->
+  <g transform="translate(1020 440)">
+    <path d="M0 -30 L24 -20 V4 C24 20 12 30 0 36 C-12 30 -24 20 -24 4 V-20 Z" fill="#06281f" stroke="#34d399" stroke-width="3"/>
+    <path d="M-10 2 L-2 10 L12 -6" fill="none" stroke="#34d399" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

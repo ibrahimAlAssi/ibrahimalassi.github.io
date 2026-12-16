@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="App writes to the primary; replicas copy with lag; normal reads go to a replica, reads right after a write go to the primary">
+  <defs>
+    <linearGradient id="rrd-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b2150"/>
+      <stop offset="1" stop-color="#020611"/>
+    </linearGradient>
+    <radialGradient id="rrd-glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#3b82f6" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#3b82f6" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="rrd-dots" width="32" height="32" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.4" fill="#ffffff" fill-opacity="0.07"/>
+    </pattern>
+    <marker id="rrd-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#5cc8ff"/></marker>
+    <marker id="rrd-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#34d399"/></marker>
+    <marker id="rrd-v" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#818cf8"/></marker>
+    <marker id="rrd-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#fbbf24"/></marker>
+  </defs>
+
+  <rect width="1200" height="600" fill="url(#rrd-bg)"/>
+  <rect width="1200" height="600" fill="url(#rrd-dots)"/>
+  <circle cx="600" cy="300" r="320" fill="url(#rrd-glow)"/>
+
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-weight="700" text-anchor="middle">
+    <!-- app -->
+    <rect x="80" y="230" width="200" height="140" rx="20" fill="#0d2a63" stroke="#5cc8ff" stroke-width="4"/>
+    <text x="180" y="312" font-size="38" fill="#5cc8ff">App</text>
+
+    <!-- primary -->
+    <rect x="500" y="80" width="220" height="130" rx="20" fill="#0d2a63" stroke="#4aa8ff" stroke-width="4"/>
+    <text x="610" y="158" font-size="32" fill="#e8f4ff">Primary</text>
+
+    <!-- replicas -->
+    <rect x="860" y="300" width="240" height="100" rx="18" fill="#ffffff" fill-opacity="0.05" stroke="#818cf8" stroke-width="3"/>
+    <text x="980" y="362" font-size="30" fill="#c7d2fe">Replica 1</text>
+    <rect x="860" y="440" width="240" height="100" rx="18" fill="#ffffff" fill-opacity="0.05" stroke="#818cf8" stroke-width="3"/>
+    <text x="980" y="502" font-size="30" fill="#c7d2fe">Replica 2</text>
+
+    <!-- write -->
+    <path d="M280 260 C 360 200, 420 150, 490 145" fill="none" stroke="#5cc8ff" stroke-width="5" stroke-linecap="round" marker-end="url(#rrd-b)"/>
+    <text x="360" y="170" font-size="24" fill="#5cc8ff">write</text>
+
+    <!-- read after write: primary -->
+    <path d="M280 300 C 380 300, 470 260, 540 218" fill="none" stroke="#34d399" stroke-width="5" stroke-linecap="round" stroke-dasharray="14 10" marker-end="url(#rrd-g)"/>
+    <text x="410" y="330" font-size="22" fill="#34d399">read (sticky)</text>
+
+    <!-- normal read: replica -->
+    <path d="M280 345 C 500 420, 700 440, 850 470" fill="none" stroke="#818cf8" stroke-width="5" stroke-linecap="round" marker-end="url(#rrd-v)"/>
+    <text x="560" y="470" font-size="22" fill="#818cf8">read</text>
+
+    <!-- replication with lag -->
+    <g fill="none" stroke="#fbbf24" stroke-width="4" stroke-linecap="round" stroke-dasharray="3 10">
+      <path d="M720 170 C 900 170, 960 220, 975 290" marker-end="url(#rrd-a)"/>
+      <path d="M720 190 C 1130 200, 1140 380, 1100 470" marker-end="url(#rrd-a)"/>
+    </g>
+    <g transform="translate(860 140)">
+      <circle r="30" fill="#2a1a05" stroke="#fbbf24" stroke-width="3"/>
+      <path d="M0 0 V-18 M0 0 L13 8" stroke="#fbbf24" stroke-width="4" stroke-linecap="round"/>
+    </g>
+    <text x="932" y="150" font-size="24" fill="#fbbf24">lag</text>
+  </g>
+</svg>

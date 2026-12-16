@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="Error budget remaining over 30 days, with a steep fast burn that pages and a slow burn that opens a ticket">
+  <defs>
+    <linearGradient id="slod-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b2150"/>
+      <stop offset="1" stop-color="#020611"/>
+    </linearGradient>
+    <linearGradient id="slod-area" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4aa8ff" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#4aa8ff" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="slod-dots" width="32" height="32" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.4" fill="#ffffff" fill-opacity="0.06"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="600" fill="url(#slod-bg)"/>
+  <rect width="1200" height="600" fill="url(#slod-dots)"/>
+
+  <g font-family="Inter, Segoe UI, Arial, sans-serif" font-weight="600">
+    <!-- axes -->
+    <g stroke="#ffffff" stroke-opacity="0.08" stroke-width="2">
+      <path d="M140 80 H1120 M140 200 H1120 M140 320 H1120 M140 440 H1120"/>
+    </g>
+    <path d="M140 60 V500 H1130" fill="none" stroke="#9fd6ff" stroke-opacity="0.6" stroke-width="3"/>
+    <g fill="#9fd6ff" font-size="20" text-anchor="end">
+      <text x="125" y="87">100%</text>
+      <text x="125" y="327">50%</text>
+      <text x="125" y="507">0%</text>
+    </g>
+    <g fill="#9fd6ff" font-size="20" text-anchor="middle">
+      <text x="140" y="540">0d</text>
+      <text x="630" y="540">15d</text>
+      <text x="1120" y="540">30d</text>
+    </g>
+
+    <!-- ideal burn rate 1 -->
+    <path d="M140 80 L1120 500" stroke="#818cf8" stroke-opacity="0.7" stroke-width="3" stroke-dasharray="8 10"/>
+    <text x="1000" y="410" fill="#818cf8" font-size="20">1x</text>
+
+    <!-- actual budget -->
+    <path d="M140 80 L360 100 L420 110 L440 200 L700 230 L760 240 L1120 400 L1120 500 L140 500 Z" fill="url(#slod-area)"/>
+    <path d="M140 80 L360 100 L420 110 L440 200 L700 230 L760 240 L1120 400" fill="none" stroke="#5cc8ff" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+
+    <!-- fast burn -->
+    <path d="M420 110 L440 200" stroke="#f87171" stroke-width="9" stroke-linecap="round"/>
+    <circle cx="440" cy="200" r="10" fill="#f87171"/>
+    <rect x="470" y="140" width="190" height="44" rx="14" fill="#2a0d0d" stroke="#f87171" stroke-width="2"/>
+    <text x="565" y="170" fill="#f87171" font-size="20" text-anchor="middle">14.4x · page</text>
+
+    <!-- slow burn -->
+    <path d="M760 240 L1120 400" stroke="#f59e0b" stroke-width="7" stroke-linecap="round"/>
+    <circle cx="1120" cy="400" r="10" fill="#f59e0b"/>
+    <rect x="860" y="200" width="190" height="44" rx="14" fill="#2a1a05" stroke="#f59e0b" stroke-width="2"/>
+    <text x="955" y="230" fill="#f59e0b" font-size="20" text-anchor="middle">1x · ticket</text>
+
+    <!-- healthy -->
+    <circle cx="360" cy="100" r="9" fill="#34d399"/>
+  </g>
+</svg>

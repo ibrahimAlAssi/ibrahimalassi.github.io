@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="Timeline: worker A holds the lock, pauses past the TTL, worker B acquires with a higher token and writes, A's late write is rejected">
+  <defs>
+    <linearGradient id="dld-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b2150"/>
+      <stop offset="1" stop-color="#020611"/>
+    </linearGradient>
+    <pattern id="dld-dots" width="32" height="32" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.4" fill="#ffffff" fill-opacity="0.06"/>
+    </pattern>
+    <marker id="dld-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#9fd6ff"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="600" fill="url(#dld-bg)"/>
+  <rect width="1200" height="600" fill="url(#dld-dots)"/>
+
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="22" fill="#e8f4ff">
+    <text x="40" y="138">A</text>
+    <text x="40" y="288">Redis</text>
+    <text x="40" y="438">B</text>
+    <text x="40" y="548">DB</text>
+  </g>
+
+  <!-- lanes -->
+  <g stroke="#ffffff" stroke-opacity="0.12" stroke-width="2">
+    <path d="M150 130 H1160 M150 280 H1160 M150 430 H1160 M150 540 H1160"/>
+  </g>
+
+  <!-- A holds lock -->
+  <rect x="180" y="112" width="200" height="36" rx="10" fill="#5cc8ff" fill-opacity="0.85"/>
+  <!-- A paused -->
+  <rect x="380" y="112" width="420" height="36" rx="10" fill="#fbbf24" fill-opacity="0.25" stroke="#fbbf24" stroke-width="2" stroke-dasharray="8 6"/>
+  <g fill="#fbbf24" transform="translate(590 130)"><rect x="-12" y="-12" width="8" height="24" rx="2"/><rect x="4" y="-12" width="8" height="24" rx="2"/></g>
+
+  <!-- Redis key lifetime -->
+  <rect x="180" y="262" width="340" height="36" rx="10" fill="#5cc8ff" fill-opacity="0.35" stroke="#5cc8ff" stroke-width="2"/>
+  <path d="M520 240 V320" stroke="#fbbf24" stroke-width="3" stroke-dasharray="6 6"/>
+  <text x="530" y="236" font-family="ui-monospace, Menlo, monospace" font-size="18" fill="#fbbf24">TTL</text>
+  <rect x="560" y="262" width="340" height="36" rx="10" fill="#818cf8" fill-opacity="0.35" stroke="#818cf8" stroke-width="2"/>
+
+  <!-- B holds lock -->
+  <rect x="560" y="412" width="300" height="36" rx="10" fill="#818cf8" fill-opacity="0.85"/>
+
+  <g font-family="ui-monospace, Menlo, monospace" font-size="18" fill="#e8f4ff" text-anchor="middle">
+    <text x="280" y="102">token 33</text>
+    <text x="710" y="402">token 34</text>
+  </g>
+
+  <!-- arrows to DB -->
+  <g fill="none" stroke-width="3" stroke-linecap="round">
+    <path d="M200 148 V262" stroke="#9fd6ff" stroke-opacity="0.6" marker-end="url(#dld-arr)"/>
+    <path d="M580 430 V302" stroke="#9fd6ff" stroke-opacity="0.6" marker-end="url(#dld-arr)"/>
+    <path d="M840 448 V522" stroke="#34d399" marker-end="url(#dld-arr)"/>
+    <path d="M820 148 C 900 220, 960 420, 980 522" stroke="#fbbf24" stroke-dasharray="6 8" marker-end="url(#dld-arr)"/>
+  </g>
+
+  <!-- DB outcomes -->
+  <g transform="translate(840 540)">
+    <circle r="20" fill="#06281f" stroke="#34d399" stroke-width="4"/>
+    <path d="M-9 1 L-3 7 L10 -6" fill="none" stroke="#34d399" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g transform="translate(985 540)">
+    <circle r="20" fill="#2a1a06" stroke="#fbbf24" stroke-width="4"/>
+    <path d="M-8 -8 L8 8 M8 -8 L-8 8" stroke="#fbbf24" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <text x="1020" y="547" font-family="ui-monospace, Menlo, monospace" font-size="18" fill="#fbbf24">33 &lt; 34</text>
+</svg>

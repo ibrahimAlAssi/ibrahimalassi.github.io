@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="A padlock at the centre with a draining timer ring, two worker nodes reaching for it, and a numbered fence token shield">
+  <defs>
+    <linearGradient id="dl-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b2150"/>
+      <stop offset="1" stop-color="#020611"/>
+    </linearGradient>
+    <radialGradient id="dl-glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#3b82f6" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#3b82f6" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="dl-accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#5cc8ff"/>
+      <stop offset="1" stop-color="#3b82f6"/>
+    </linearGradient>
+    <pattern id="dl-dots" width="32" height="32" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.4" fill="#ffffff" fill-opacity="0.07"/>
+    </pattern>
+    <g id="dl-node">
+      <rect x="-70" y="-60" width="140" height="120" rx="22" fill="#ffffff" fill-opacity="0.035" stroke="#ffffff" stroke-opacity="0.14" stroke-width="2"/>
+      <g fill="#0d2a63" stroke="#4aa8ff" stroke-opacity="0.6" stroke-width="2">
+        <rect x="-46" y="-38" width="92" height="30" rx="8"/>
+        <rect x="-46" y="8" width="92" height="30" rx="8"/>
+      </g>
+    </g>
+  </defs>
+
+  <rect width="1200" height="600" fill="url(#dl-bg)"/>
+  <rect width="1200" height="600" fill="url(#dl-dots)"/>
+  <circle cx="600" cy="300" r="320" fill="url(#dl-glow)"/>
+
+  <!-- timer ring -->
+  <circle cx="600" cy="300" r="150" fill="none" stroke="#ffffff" stroke-opacity="0.08" stroke-width="14"/>
+  <path d="M600 150 A150 150 0 1 1 470 375" fill="none" stroke="url(#dl-accent)" stroke-width="14" stroke-linecap="round"/>
+  <path d="M470 375 A150 150 0 0 1 600 150" fill="none" stroke="#fbbf24" stroke-opacity="0.7" stroke-width="14" stroke-linecap="round" stroke-dasharray="2 22"/>
+
+  <!-- padlock -->
+  <g transform="translate(600 310)">
+    <path d="M-48 -30 V-70 A48 48 0 0 1 48 -70 V-30" fill="none" stroke="#9fd6ff" stroke-width="16" stroke-linecap="round"/>
+    <rect x="-80" y="-34" width="160" height="120" rx="20" fill="#0d2a63" stroke="url(#dl-accent)" stroke-width="5"/>
+    <circle cx="0" cy="16" r="16" fill="#5cc8ff"/>
+    <rect x="-6" y="22" width="12" height="36" rx="5" fill="#5cc8ff"/>
+  </g>
+
+  <!-- workers -->
+  <use href="#dl-node" x="180" y="200"/>
+  <use href="#dl-node" x="180" y="420"/>
+  <g fill="#5cc8ff"><circle cx="155" cy="177" r="6"/></g>
+  <g fill="#818cf8"><circle cx="155" cy="397" r="6"/></g>
+  <g fill="none" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 12">
+    <path d="M250 200 C 340 200, 380 250, 450 270" stroke="#5cc8ff"/>
+    <path d="M250 420 C 340 420, 380 360, 450 340" stroke="#818cf8"/>
+  </g>
+  <!-- pause symbol on worker A -->
+  <g transform="translate(250 130)" fill="#fbbf24">
+    <rect x="-14" y="-16" width="9" height="32" rx="3"/>
+    <rect x="5" y="-16" width="9" height="32" rx="3"/>
+  </g>
+
+  <!-- fence shield and storage -->
+  <g transform="translate(960 300)">
+    <rect x="40" y="-110" width="150" height="220" rx="24" fill="#ffffff" fill-opacity="0.035" stroke="#ffffff" stroke-opacity="0.14" stroke-width="2"/>
+    <g fill="#0d2a63" stroke="#4aa8ff" stroke-opacity="0.6" stroke-width="2">
+      <rect x="64" y="-80" width="102" height="36" rx="9"/>
+      <rect x="64" y="-18" width="102" height="36" rx="9"/>
+      <rect x="64" y="44" width="102" height="36" rx="9"/>
+    </g>
+    <path d="M-40 -80 L20 -60 V10 C20 50 -10 80 -40 96 C-70 80 -100 50 -100 10 V-60 Z" fill="#14205a" stroke="#818cf8" stroke-width="5" stroke-linejoin="round"/>
+    <g fill="#c7d2fe"><rect x="-60" y="-30" width="40" height="8" rx="4"/><rect x="-60" y="-10" width="40" height="8" rx="4"/><rect x="-60" y="10" width="40" height="8" rx="4" fill-opacity="0.5"/></g>
+  </g>
+  <path d="M760 300 H850" stroke="#5cc8ff" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 12"/>
+
+  <!-- accept / reject -->
+  <g transform="translate(1080 140)">
+    <circle r="24" fill="#06281f" stroke="#34d399" stroke-width="4"/>
+    <path d="M-10 1 L-3 8 L11 -7" fill="none" stroke="#34d399" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g transform="translate(1080 470)">
+    <circle r="24" fill="#2a1a06" stroke="#fbbf24" stroke-width="4"/>
+    <path d="M-9 -9 L9 9 M9 -9 L-9 9" stroke="#fbbf24" stroke-width="5" stroke-linecap="round"/>
+  </g>
+</svg>

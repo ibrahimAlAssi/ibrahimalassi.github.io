@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="Rollout steps over time: deploy at zero, internal tenant, then five, twenty-five, fifty and one hundred percent, with a kill switch that drops back to zero">
+  <defs>
+    <linearGradient id="ffd-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b2150"/>
+      <stop offset="1" stop-color="#020611"/>
+    </linearGradient>
+    <radialGradient id="ffd-glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#3b82f6" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#3b82f6" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ffd-accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#5cc8ff"/>
+      <stop offset="1" stop-color="#3b82f6"/>
+    </linearGradient>
+    <pattern id="ffd-dots" width="32" height="32" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.4" fill="#ffffff" fill-opacity="0.07"/>
+    </pattern>
+    <marker id="ffd-arr" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#818cf8"/>
+    </marker>
+    <marker id="ffd-arrb" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#5cc8ff"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="600" fill="url(#ffd-bg)"/>
+  <rect width="1200" height="600" fill="url(#ffd-dots)"/>
+  <circle cx="600" cy="300" r="330" fill="url(#ffd-glow)"/>
+  <path d="M120 520 H1140" stroke="#4aa8ff" stroke-opacity="0.6" stroke-width="3" marker-end="url(#ffd-arrb)"/>
+  <path d="M120 520 V90" stroke="#4aa8ff" stroke-opacity="0.6" stroke-width="3" marker-end="url(#ffd-arrb)"/>
+  <path d="M120 520 H1120" stroke="#ffffff" stroke-opacity="0.06" stroke-width="2"/>
+  <text x="105" y="527" fill="#9fd6ff" font-family="ui-monospace, Menlo, monospace" font-size="18" font-weight="600" text-anchor="end">0%</text>
+  <path d="M120 420 H1120" stroke="#ffffff" stroke-opacity="0.06" stroke-width="2"/>
+  <text x="105" y="427" fill="#9fd6ff" font-family="ui-monospace, Menlo, monospace" font-size="18" font-weight="600" text-anchor="end">25%</text>
+  <path d="M120 320 H1120" stroke="#ffffff" stroke-opacity="0.06" stroke-width="2"/>
+  <text x="105" y="327" fill="#9fd6ff" font-family="ui-monospace, Menlo, monospace" font-size="18" font-weight="600" text-anchor="end">50%</text>
+  <path d="M120 120 H1120" stroke="#ffffff" stroke-opacity="0.06" stroke-width="2"/>
+  <text x="105" y="127" fill="#9fd6ff" font-family="ui-monospace, Menlo, monospace" font-size="18" font-weight="600" text-anchor="end">100%</text>
+  <path d="M150 520 H270 V512 H390 V500 H510 V420 H630 V320 H890 V120 H1110" fill="none" stroke="url(#ffd-accent)" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="150" cy="520" r="9" fill="#5cc8ff" stroke="#020611" stroke-width="3"/>
+  <circle cx="270" cy="512" r="9" fill="#5cc8ff" stroke="#020611" stroke-width="3"/>
+  <circle cx="390" cy="500" r="9" fill="#5cc8ff" stroke="#020611" stroke-width="3"/>
+  <circle cx="510" cy="420" r="9" fill="#5cc8ff" stroke="#020611" stroke-width="3"/>
+  <circle cx="630" cy="320" r="9" fill="#5cc8ff" stroke="#020611" stroke-width="3"/>
+  <circle cx="890" cy="120" r="9" fill="#5cc8ff" stroke="#020611" stroke-width="3"/>
+  <text x="150" y="565" fill="#e8f4ff" font-family="ui-monospace, Menlo, monospace" font-size="18" font-weight="600" text-anchor="middle">Deploy</text>
+  <text x="270" y="565" fill="#e8f4ff" font-family="ui-monospace, Menlo, monospace" font-size="18" font-weight="600" text-anchor="middle">Internal</text>
+  <text x="390" y="565" fill="#e8f4ff" font-family="ui-monospace, Menlo, monospace" font-size="18" font-weight="600" text-anchor="middle">5%</text>
+  <text x="510" y="565" fill="#e8f4ff" font-family="ui-monospace, Menlo, monospace" font-size="18" font-weight="600" text-anchor="middle">25%</text>
+  <text x="630" y="565" fill="#e8f4ff" font-family="ui-monospace, Menlo, monospace" font-size="18" font-weight="600" text-anchor="middle">50%</text>
+  <text x="890" y="565" fill="#e8f4ff" font-family="ui-monospace, Menlo, monospace" font-size="18" font-weight="600" text-anchor="middle">100%</text>
+  <path d="M720 320 C 760 320, 760 515, 800 515" fill="none" stroke="#fbbf24" stroke-width="4" stroke-dasharray="4 10" stroke-linecap="round"/>
+  <g transform="translate(720 320)">
+    <circle r="18" fill="#2a1d06" stroke="#fbbf24" stroke-width="4"/>
+    <path d="M-8 -8 L8 8 M8 -8 L-8 8" stroke="#fbbf24" stroke-width="5" stroke-linecap="round"/>
+  </g>
+  <text x="800" y="490" fill="#fbbf24" font-family="ui-monospace, Menlo, monospace" font-size="18" font-weight="600" text-anchor="start">Kill</text>
+  <g transform="translate(1040 80)">
+    <circle r="22" fill="#06281f" stroke="#34d399" stroke-width="4"/>
+    <path d="M-11 1 L-3 9 L12 -7" fill="none" stroke="#34d399" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

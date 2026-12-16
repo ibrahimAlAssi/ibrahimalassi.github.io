@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="Context map: Support uses Billing through its Contracts via an ACL, Identity publishes events to Billing, a direct dependency on Billing internals is blocked, all may use Shared">
+  <defs>
+    <linearGradient id="bcd-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b2150"/>
+      <stop offset="1" stop-color="#020611"/>
+    </linearGradient>
+    <pattern id="bcd-dots" width="32" height="32" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.4" fill="#ffffff" fill-opacity="0.06"/>
+    </pattern>
+    <marker id="bcd-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#818cf8"/>
+    </marker>
+    <marker id="bcd-arrg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#34d399"/>
+    </marker>
+    <g id="bcd-inner" fill="#0b2150" stroke="#4aa8ff" stroke-opacity="0.5" stroke-width="2">
+      <rect x="0" y="0" width="120" height="44" rx="10"/>
+      <rect x="140" y="0" width="120" height="44" rx="10"/>
+    </g>
+  </defs>
+
+  <rect width="1200" height="600" fill="url(#bcd-bg)"/>
+  <rect width="1200" height="600" fill="url(#bcd-dots)"/>
+
+  <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="22" font-weight="600" text-anchor="middle">
+    <!-- Billing -->
+    <rect x="660" y="60" width="480" height="230" rx="24" fill="#0d2a63" fill-opacity="0.8" stroke="#5cc8ff" stroke-width="3"/>
+    <text x="900" y="100" fill="#e8f4ff">Billing</text>
+    <use href="#bcd-inner" x="700" y="130"/>
+    <g font-size="17" font-weight="500" fill="#9fd6ff"><text x="760" y="158">Domain</text><text x="900" y="158">Infra</text></g>
+    <rect x="980" y="120" width="130" height="140" rx="14" fill="#13306f" stroke="#5cc8ff" stroke-width="3"/>
+    <text x="1045" y="196" fill="#e8f4ff" font-size="18">Contracts</text>
+    <rect x="700" y="200" width="260" height="60" rx="12" fill="#06281f" stroke="#34d399" stroke-width="2"/>
+    <text x="830" y="237" fill="#d1fae5" font-size="18">Listener</text>
+
+    <!-- Support -->
+    <rect x="60" y="60" width="420" height="230" rx="24" fill="#0d2a63" fill-opacity="0.8" stroke="#818cf8" stroke-width="3"/>
+    <text x="270" y="100" fill="#e8f4ff">Support</text>
+    <use href="#bcd-inner" x="100" y="130"/>
+    <g font-size="17" font-weight="500" fill="#9fd6ff"><text x="160" y="158">Domain</text><text x="300" y="158">Infra</text></g>
+    <rect x="300" y="200" width="150" height="60" rx="12" fill="#1e1b4b" stroke="#818cf8" stroke-width="3"/>
+    <text x="375" y="237" fill="#e0e7ff" font-size="18">ACL</text>
+
+    <!-- Identity -->
+    <rect x="660" y="340" width="480" height="160" rx="24" fill="#0d2a63" fill-opacity="0.8" stroke="#4aa8ff" stroke-width="3"/>
+    <text x="900" y="380" fill="#e8f4ff">Identity</text>
+    <use href="#bcd-inner" x="700" y="410"/>
+    <g font-size="17" font-weight="500" fill="#9fd6ff"><text x="760" y="438">Domain</text><text x="900" y="438">Infra</text></g>
+    <rect x="980" y="400" width="130" height="70" rx="12" fill="#06281f" stroke="#34d399" stroke-width="2"/>
+    <text x="1045" y="442" fill="#d1fae5" font-size="18">Event</text>
+
+    <!-- Shared -->
+    <rect x="60" y="400" width="420" height="140" rx="24" fill="#ffffff" fill-opacity="0.04" stroke="#ffffff" stroke-opacity="0.25" stroke-width="2" stroke-dasharray="6 8"/>
+    <text x="270" y="440" fill="#cbd5e1">Shared</text>
+    <g fill="#0b2150" stroke="#94a3b8" stroke-opacity="0.6" stroke-width="2">
+      <rect x="100" y="465" width="100" height="44" rx="10"/><rect x="220" y="465" width="100" height="44" rx="10"/><rect x="340" y="465" width="100" height="44" rx="10"/>
+    </g>
+    <g font-size="16" font-weight="500" fill="#cbd5e1"><text x="150" y="493">Money</text><text x="270" y="493">TenantId</text><text x="390" y="493">Email</text></g>
+  </g>
+
+  <!-- allowed: ACL -> Billing Contracts -->
+  <path d="M455 230 C 600 230, 600 300, 800 310 C 980 318, 1045 300, 1045 266" fill="none" stroke="#818cf8" stroke-width="4" stroke-linecap="round" marker-end="url(#bcd-arr)"/>
+  <!-- allowed: Identity event -> Billing listener -->
+  <path d="M1000 398 C 980 340, 900 320, 860 266" fill="none" stroke="#34d399" stroke-width="4" stroke-dasharray="8 8" stroke-linecap="round" marker-end="url(#bcd-arrg)"/>
+  <!-- allowed: to Shared -->
+  <g fill="none" stroke="#94a3b8" stroke-opacity="0.6" stroke-width="3" stroke-linecap="round" stroke-dasharray="3 8">
+    <path d="M270 295 V395"/>
+    <path d="M655 470 H485"/>
+  </g>
+
+  <!-- blocked: Support Infra -> Billing Infra -->
+  <path d="M365 140 C 520 100, 760 100, 860 128" fill="none" stroke="#f59e0b" stroke-width="4" stroke-dasharray="10 8" stroke-linecap="round"/>
+  <g transform="translate(600 112)">
+    <circle r="22" fill="#3a1a06" stroke="#f59e0b" stroke-width="4"/>
+    <path d="M-8 -8 L8 8 M8 -8 L-8 8" stroke="#f59e0b" stroke-width="5" stroke-linecap="round"/>
+  </g>
+</svg>

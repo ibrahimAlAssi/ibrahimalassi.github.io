@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="A cache box of keys where a stale key is swept out and a fresh one takes its place">
+  <defs>
+    <linearGradient id="rc-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b2150"/>
+      <stop offset="1" stop-color="#020611"/>
+    </linearGradient>
+    <radialGradient id="rc-glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#3b82f6" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#3b82f6" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="rc-accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#5cc8ff"/>
+      <stop offset="1" stop-color="#3b82f6"/>
+    </linearGradient>
+    <linearGradient id="rc-side" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1d3f86"/>
+      <stop offset="1" stop-color="#0d2a63"/>
+    </linearGradient>
+    <pattern id="rc-dots" width="32" height="32" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.4" fill="#ffffff" fill-opacity="0.07"/>
+    </pattern>
+    <g id="rc-key">
+      <rect width="240" height="44" rx="12" fill="#16316b" stroke="#9fd6ff" stroke-opacity="0.35" stroke-width="2"/>
+      <rect x="8" y="8" width="44" height="28" rx="8"/>
+      <rect x="66" y="13" width="92" height="8" rx="4" fill="#9fd6ff" fill-opacity="0.7"/>
+      <rect x="66" y="26" width="60" height="6" rx="3" fill="#9fd6ff" fill-opacity="0.35"/>
+      <circle cx="214" cy="22" r="6" fill="#4aa8ff" fill-opacity="0.6"/>
+    </g>
+  </defs>
+
+  <rect width="1200" height="600" fill="url(#rc-bg)"/>
+  <rect width="1200" height="600" fill="url(#rc-dots)"/>
+  <circle cx="600" cy="300" r="330" fill="url(#rc-glow)"/>
+
+  <!-- the cache cube -->
+  <path d="M420 190 L480 140 H780 L720 190 Z" fill="#2c5cc5" fill-opacity="0.35" stroke="#9fd6ff" stroke-opacity="0.5" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M720 190 L780 140 V420 L720 470 Z" fill="url(#rc-side)" stroke="#7cc4ff" stroke-opacity="0.35" stroke-width="2" stroke-linejoin="round"/>
+  <rect x="420" y="190" width="300" height="280" rx="6" fill="#ffffff" fill-opacity="0.035" stroke="url(#rc-accent)" stroke-width="3"/>
+
+  <!-- keys with tenant prefixes -->
+  <use href="#rc-key" x="450" y="212" fill="#5cc8ff"/>
+  <use href="#rc-key" x="450" y="276" fill="#818cf8"/>
+  <use href="#rc-key" x="450" y="404" fill="#5cc8ff"/>
+
+  <!-- fresh key in its slot -->
+  <rect x="442" y="332" width="256" height="60" rx="16" fill="#3b82f6" fill-opacity="0.18"/>
+  <use href="#rc-key" x="450" y="340" fill="#818cf8"/>
+  <circle cx="664" cy="362" r="11" fill="#34d399"/>
+  <path d="M658 362 L662 366 L670 357" fill="none" stroke="#04231a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- fresh key arriving -->
+  <path d="M260 362 H420" stroke="#4aa8ff" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 12"/>
+  <path d="M398 348 L420 362 L398 376" fill="none" stroke="#4aa8ff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- stale key swept away -->
+  <path d="M790 362 H830" stroke="#9fd6ff" stroke-opacity="0.35" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 10"/>
+  <path d="M790 384 H820 M790 340 H812" stroke="#9fd6ff" stroke-opacity="0.25" stroke-width="3" stroke-linecap="round"/>
+  <g opacity="0.35" transform="rotate(8 960 362)">
+    <use href="#rc-key" x="840" y="340" fill="#818cf8"/>
+    <rect x="840" y="340" width="240" height="44" rx="12" fill="none" stroke="#e8f4ff" stroke-width="2" stroke-dasharray="6 8"/>
+  </g>
+
+  <!-- refresh arrow -->
+  <g transform="translate(960 250)" fill="none" stroke="#5cc8ff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <circle r="46" fill="#0d2a63" stroke="#ffffff" stroke-opacity="0.12" stroke-width="2"/>
+    <path d="M0 -24 A24 24 0 1 1 -24 0"/>
+    <path d="M-33 -2 L-24 -12 L-15 -2"/>
+  </g>
+</svg>

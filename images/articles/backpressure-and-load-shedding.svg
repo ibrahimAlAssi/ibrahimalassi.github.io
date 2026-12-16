@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="A crowd of request dots entering a funnel, with a steady flow passing through and the excess deflected away">
+  <defs>
+    <linearGradient id="bp-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b2150"/>
+      <stop offset="1" stop-color="#020611"/>
+    </linearGradient>
+    <radialGradient id="bp-glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#3b82f6" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#3b82f6" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bp-funnel" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#3b82f6" stop-opacity="0.15"/>
+      <stop offset="1" stop-color="#5cc8ff" stop-opacity="0.35"/>
+    </linearGradient>
+    <pattern id="bp-dots" width="32" height="32" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.4" fill="#ffffff" fill-opacity="0.07"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="600" fill="url(#bp-bg)"/>
+  <rect width="1200" height="600" fill="url(#bp-dots)"/>
+  <circle cx="600" cy="300" r="340" fill="url(#bp-glow)"/>
+
+  <!-- incoming crowd -->
+  <g fill="#4aa8ff">
+    <circle cx="90" cy="170" r="9"/><circle cx="140" cy="230" r="9"/><circle cx="110" cy="300" r="9"/><circle cx="160" cy="360" r="9"/>
+    <circle cx="100" cy="430" r="9"/><circle cx="200" cy="140" r="9"/><circle cx="230" cy="270" r="9"/><circle cx="210" cy="410" r="9"/>
+    <circle cx="280" cy="200" r="9"/><circle cx="300" cy="330" r="9"/><circle cx="270" cy="470" r="9"/><circle cx="350" cy="250" r="9"/>
+    <circle cx="360" cy="400" r="9"/><circle cx="170" cy="490" r="9"/><circle cx="60" cy="370" r="9"/>
+  </g>
+  <g fill="#818cf8">
+    <circle cx="130" cy="120" r="8"/><circle cx="250" cy="350" r="8"/><circle cx="330" cy="150" r="8"/><circle cx="60" cy="250" r="8"/><circle cx="320" cy="460" r="8"/>
+  </g>
+
+  <!-- funnel -->
+  <path d="M420 110 L700 250 V350 L420 490 Z" fill="url(#bp-funnel)" stroke="#5cc8ff" stroke-opacity="0.8" stroke-width="4" stroke-linejoin="round"/>
+  <g fill="#5cc8ff" fill-opacity="0.8">
+    <circle cx="480" cy="230" r="8"/><circle cx="520" cy="300" r="8"/><circle cx="480" cy="370" r="8"/><circle cx="580" cy="270" r="8"/>
+    <circle cx="580" cy="330" r="8"/><circle cx="640" cy="300" r="8"/>
+  </g>
+
+  <!-- gate -->
+  <rect x="700" y="240" width="26" height="120" rx="8" fill="#0d2a63" stroke="#9fd6ff" stroke-width="3"/>
+
+  <!-- steady output lane -->
+  <rect x="740" y="270" width="330" height="60" rx="30" fill="#ffffff" fill-opacity="0.04" stroke="#ffffff" stroke-opacity="0.12" stroke-width="2"/>
+  <g fill="#34d399">
+    <circle cx="785" cy="300" r="10"/><circle cx="855" cy="300" r="10"/><circle cx="925" cy="300" r="10"/><circle cx="995" cy="300" r="10"/>
+  </g>
+  <g transform="translate(1120 300)">
+    <circle r="30" fill="#06281f" stroke="#34d399" stroke-width="4"/>
+    <path d="M-12 1 L-3 10 L13 -8" fill="none" stroke="#34d399" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- shed traffic -->
+  <g fill="none" stroke="#f59e0b" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 12">
+    <path d="M430 120 C 520 40, 640 40, 760 90"/>
+    <path d="M430 480 C 520 560, 640 560, 760 510"/>
+  </g>
+  <g fill="#f59e0b">
+    <circle cx="780" cy="100" r="9"/><circle cx="830" cy="80" r="8" fill-opacity="0.7"/><circle cx="875" cy="66" r="7" fill-opacity="0.45"/>
+    <circle cx="780" cy="500" r="9"/><circle cx="830" cy="520" r="8" fill-opacity="0.7"/><circle cx="875" cy="534" r="7" fill-opacity="0.45"/>
+  </g>
+
+  <g transform="translate(980 160)">
+    <path d="M-50 0 A50 50 0 0 1 50 0" fill="none" stroke="#ffffff" stroke-opacity="0.1" stroke-width="12" stroke-linecap="round"/>
+    <path d="M-50 0 A50 50 0 0 1 35.4 -35.4" fill="none" stroke="#f59e0b" stroke-width="12" stroke-linecap="round"/>
+    <path d="M0 0 L28 -28" stroke="#e8f4ff" stroke-width="5" stroke-linecap="round"/>
+    <circle r="8" fill="#e8f4ff"/>
+  </g>
+</svg>

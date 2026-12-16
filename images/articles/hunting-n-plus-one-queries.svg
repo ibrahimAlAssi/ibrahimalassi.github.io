@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="Many small red queries hitting a database, with a bug under a magnifying glass, beside one green batched query">
+  <defs>
+    <linearGradient id="np-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b2150"/>
+      <stop offset="1" stop-color="#020611"/>
+    </linearGradient>
+    <radialGradient id="np-glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#3b82f6" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#3b82f6" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="np-accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#5cc8ff"/>
+      <stop offset="1" stop-color="#3b82f6"/>
+    </linearGradient>
+    <linearGradient id="np-cyl" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#1d3f86"/>
+      <stop offset="0.5" stop-color="#2c5cc5"/>
+      <stop offset="1" stop-color="#16316b"/>
+    </linearGradient>
+    <pattern id="np-dots" width="32" height="32" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.4" fill="#ffffff" fill-opacity="0.07"/>
+    </pattern>
+    <g id="np-app">
+      <rect x="-62" y="-70" width="124" height="140" rx="24" fill="#ffffff" fill-opacity="0.035" stroke="#ffffff" stroke-opacity="0.12" stroke-width="2"/>
+      <path d="M-14 -14 L-28 0 L-14 14 M14 -14 L28 0 L14 14 M6 -20 L-6 20" fill="none" stroke="#9fd6ff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <path id="np-q" d="M0 0 H196" stroke="#f87171" stroke-width="3" stroke-linecap="round" stroke-dasharray="14 8" marker-end="url(#np-arr)"/>
+    <marker id="np-arr" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#f87171"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="600" fill="url(#np-bg)"/>
+  <rect width="1200" height="600" fill="url(#np-dots)"/>
+  <circle cx="600" cy="300" r="330" fill="url(#np-glow)"/>
+
+  <!-- apps -->
+  <use href="#np-app" x="200" y="300"/>
+  <use href="#np-app" x="1000" y="300"/>
+
+  <!-- noisy repeated queries -->
+  <g opacity="0.9">
+    <use href="#np-q" x="292" y="210"/>
+    <use href="#np-q" x="300" y="240" opacity="0.7"/>
+    <use href="#np-q" x="288" y="270"/>
+    <use href="#np-q" x="304" y="300" opacity="0.75"/>
+    <use href="#np-q" x="290" y="330"/>
+    <use href="#np-q" x="298" y="360" opacity="0.7"/>
+    <use href="#np-q" x="292" y="390"/>
+  </g>
+
+  <!-- database -->
+  <g transform="translate(600 205) scale(1.3)">
+    <path d="M-70 0 v110 a70 22 0 0 0 140 0 v-110" fill="url(#np-cyl)" stroke="#7cc4ff" stroke-opacity="0.35" stroke-width="2"/>
+    <path d="M-70 37 a70 22 0 0 0 140 0 M-70 74 a70 22 0 0 0 140 0" fill="none" stroke="#7cc4ff" stroke-opacity="0.3" stroke-width="2"/>
+    <ellipse cx="0" cy="0" rx="70" ry="22" fill="#3a74e0" stroke="#9fd6ff" stroke-opacity="0.6" stroke-width="2"/>
+  </g>
+
+  <!-- one batched query -->
+  <g>
+    <path d="M925 278 H760 V256 L712 300 L760 344 V322 H925 Z" fill="#34d399" fill-opacity="0.16" stroke="#34d399" stroke-width="4" stroke-linejoin="round"/>
+    <g fill="#34d399"><rect x="780" y="290" width="22" height="20" rx="5"/><rect x="812" y="290" width="22" height="20" rx="5"/><rect x="844" y="290" width="22" height="20" rx="5"/><rect x="876" y="290" width="22" height="20" rx="5"/></g>
+  </g>
+
+  <!-- magnifier with bug -->
+  <g transform="translate(380 420)">
+    <path d="M-38 38 L-74 74" stroke="#9fd6ff" stroke-width="14" stroke-linecap="round"/>
+    <circle r="54" fill="#0d2a63" fill-opacity="0.92" stroke="url(#np-accent)" stroke-width="6"/>
+    <g stroke="#f87171" stroke-width="3.5" stroke-linecap="round" fill="none">
+      <path d="M-10 -4 L-24 -12 M-10 6 L-26 6 M-10 14 L-22 24 M10 -4 L24 -12 M10 6 L26 6 M10 14 L22 24 M-5 -20 L-11 -30 M5 -20 L11 -30"/>
+    </g>
+    <ellipse cy="6" rx="13" ry="18" fill="#f87171"/>
+    <circle cy="-15" r="8" fill="#f87171"/>
+    <path d="M0 -8 V22" stroke="#2a0b14" stroke-width="2.5"/>
+  </g>
+</svg>

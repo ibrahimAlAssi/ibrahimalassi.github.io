@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="Traffic passing admission control, low-priority requests shed with 503, the rest flowing into bounded priority queues and workers">
+  <defs>
+    <linearGradient id="bpd-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b2150"/>
+      <stop offset="1" stop-color="#020611"/>
+    </linearGradient>
+    <pattern id="bpd-dots" width="32" height="32" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.4" fill="#ffffff" fill-opacity="0.06"/>
+    </pattern>
+    <marker id="bpd-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#5cc8ff"/>
+    </marker>
+    <marker id="bpd-arr-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#f59e0b"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="600" fill="url(#bpd-bg)"/>
+  <rect width="1200" height="600" fill="url(#bpd-dots)"/>
+
+  <g font-family="Inter, Segoe UI, Arial, sans-serif" font-weight="600" text-anchor="middle">
+    <!-- traffic -->
+    <g fill="#4aa8ff">
+      <circle cx="60" cy="200" r="9"/><circle cx="100" cy="250" r="9"/><circle cx="70" cy="300" r="9"/><circle cx="120" cy="340" r="9"/>
+      <circle cx="80" cy="390" r="9"/><circle cx="140" cy="210" r="9"/><circle cx="160" cy="290" r="9"/><circle cx="150" cy="390" r="9"/>
+    </g>
+    <text x="110" y="460" fill="#9fd6ff" font-size="20">Traffic</text>
+    <path d="M190 300 H262" stroke="#5cc8ff" stroke-width="4" marker-end="url(#bpd-arr)"/>
+
+    <!-- admission gate -->
+    <rect x="270" y="170" width="170" height="260" rx="22" fill="#0d2a63" stroke="#5cc8ff" stroke-width="3"/>
+    <g fill="#5cc8ff" fill-opacity="0.8">
+      <rect x="300" y="210" width="110" height="14" rx="7"/><rect x="300" y="240" width="80" height="14" rx="7"/>
+    </g>
+    <text x="355" y="320" fill="#e8f4ff" font-size="22">Admission</text>
+    <text x="355" y="350" fill="#9fd6ff" font-size="16" font-weight="500">funnel · load level</text>
+
+    <!-- shed -->
+    <path d="M355 168 C 355 100, 420 70, 500 70" fill="none" stroke="#f59e0b" stroke-width="4" stroke-dasharray="4 8" marker-end="url(#bpd-arr-a)"/>
+    <rect x="510" y="40" width="170" height="60" rx="18" fill="#2a1a05" stroke="#f59e0b" stroke-width="3"/>
+    <text x="595" y="78" fill="#f59e0b" font-size="22">503</text>
+    <text x="760" y="78" fill="#f59e0b" font-size="17" font-weight="500" text-anchor="start">Retry-After</text>
+
+    <!-- lanes -->
+    <g stroke="#5cc8ff" stroke-width="3" fill="none" marker-end="url(#bpd-arr)">
+      <path d="M442 220 C 490 220, 500 200, 548 200"/>
+      <path d="M442 300 H548"/>
+      <path d="M442 380 C 490 380, 500 400, 548 400"/>
+    </g>
+    <g stroke-width="3">
+      <rect x="555" y="170" width="330" height="60" rx="16" fill="#06281f" stroke="#34d399"/>
+      <rect x="555" y="270" width="330" height="60" rx="16" fill="#0d2a63" stroke="#4aa8ff"/>
+      <rect x="555" y="370" width="330" height="60" rx="16" fill="#1a1440" stroke="#818cf8"/>
+    </g>
+    <g font-size="18" text-anchor="start">
+      <text x="575" y="207" fill="#34d399">critical</text>
+      <text x="575" y="307" fill="#9fd6ff">default</text>
+      <text x="575" y="407" fill="#818cf8">low</text>
+    </g>
+    <!-- bounded slots -->
+    <g fill="#34d399"><rect x="700" y="185" width="26" height="30" rx="6"/><rect x="734" y="185" width="26" height="30" rx="6"/></g>
+    <g fill="#4aa8ff"><rect x="700" y="285" width="26" height="30" rx="6"/><rect x="734" y="285" width="26" height="30" rx="6"/><rect x="768" y="285" width="26" height="30" rx="6"/></g>
+    <g fill="#818cf8"><rect x="700" y="385" width="26" height="30" rx="6"/><rect x="734" y="385" width="26" height="30" rx="6"/><rect x="768" y="385" width="26" height="30" rx="6"/><rect x="802" y="385" width="26" height="30" rx="6"/><rect x="836" y="385" width="26" height="30" rx="6"/></g>
+    <path d="M870 380 V420" stroke="#f87171" stroke-width="5" stroke-linecap="round"/>
+    <text x="720" y="470" fill="#9fd6ff" font-size="17" font-weight="500">max depth</text>
+
+    <!-- workers -->
+    <g stroke="#5cc8ff" stroke-width="3" fill="none" marker-end="url(#bpd-arr)">
+      <path d="M887 200 C 930 200, 940 260, 978 280"/>
+      <path d="M887 300 H978"/>
+      <path d="M887 400 C 930 400, 940 340, 978 320"/>
+    </g>
+    <rect x="985" y="200" width="170" height="200" rx="22" fill="#ffffff" fill-opacity="0.04" stroke="#ffffff" stroke-opacity="0.2" stroke-width="2"/>
+    <g fill="#0d2a63" stroke="#4aa8ff" stroke-width="2">
+      <rect x="1010" y="225" width="120" height="34" rx="9"/><rect x="1010" y="270" width="120" height="34" rx="9"/><rect x="1010" y="315" width="120" height="34" rx="9"/>
+    </g>
+    <g fill="#34d399"><circle cx="1030" cy="242" r="6"/><circle cx="1030" cy="287" r="6"/><circle cx="1030" cy="332" r="6"/></g>
+    <text x="1070" y="385" fill="#e8f4ff" font-size="20">Workers</text>
+  </g>
+</svg>
